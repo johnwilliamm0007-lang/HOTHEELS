@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hot Heels | فساتين سواريه</title>
-<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white. A hero of featured gowns, a continuously moving dress strip, a gallery filtered by color where each dress shows a second photo on hover, and a large photo view with both photos and a button to ask the price on Messenger.">
+<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white. A hero of featured gowns, a continuously moving dress strip, a gallery with color filters, favorites, sort, a column-count switch, new badges, photo dots and a load-more button, and a large view that shows both photos of a dress side by side and a button to ask the price on Messenger.">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0E0E0E;--paper:#FFFFFF;--soft:#F3F1EE;--muted:#77726C;--line:#E4E1DC;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -27,14 +27,30 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Tajawal",sys
 .run img{height:300px;aspect-ratio:3/5;object-fit:cover;cursor:pointer}
 @keyframes run{to{transform:translateX(50%)}}
 @media(prefers-reduced-motion:reduce){.run{animation:none}}
-.wrap{max-width:1200px;margin:0 auto;padding:0 1.2rem}
+.wrap{max-width:1520px;margin:0 auto;padding:0 1.2rem}
 h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:center;margin:3rem 0 .4rem}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:1rem 0 2rem}
 .chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:.4rem 1rem;border-radius:999px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:28px 14px}
+.chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-block:1px solid var(--line);padding:.6rem 0;margin-bottom:1.4rem;font-size:.9rem}
+.bar select{font:inherit;border:1px solid var(--line);background:#fff;padding:.3rem .6rem;border-radius:6px;margin-inline-start:4px}
+.cnt{color:var(--muted)}
+.views{display:flex;gap:4px}
+.views button{border:1px solid var(--line);background:#fff;padding:.4rem .5rem;cursor:pointer;display:flex;gap:2px;border-radius:6px}
+.views i{width:4px;height:14px;background:var(--line)}
+.views button[aria-pressed="true"]{border-color:var(--ink)}.views button[aria-pressed="true"] i{background:var(--ink)}
+.badge{position:absolute;top:8px;right:8px;z-index:2;background:var(--ink);color:#fff;font-size:.72rem;padding:.1rem .6rem}
+.fav{position:absolute;top:6px;left:6px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem;line-height:1}
+.fav[aria-pressed="true"]{color:#9e1f3f}
+.dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:5px}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots b:first-child,.card:hover .dots b:last-child,.ph.alt .dots b:last-child{background:#fff}
+.card:hover .dots b:first-child,.ph.alt .dots b:first-child{background:rgba(255,255,255,.55)}
+.ph.alt img.b{opacity:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 0}
+.more{display:block;margin:2.4rem auto 0}
 .card{text-align:center}
 .ph{position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
 .ph img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;transition:transform .6s ease,opacity .5s ease}
@@ -42,7 +58,7 @@ h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:ce
 .card:hover .ph img{transform:scale(1.05)}
 .card:hover .ph img.b{opacity:1}
 .ph .n2{position:absolute;bottom:8px;left:8px;background:rgba(255,255,255,.9);font-size:.75rem;padding:.1rem .5rem;border-radius:999px}
-.card h3{font-size:1rem;font-weight:500;margin:.8rem 0 0}
+.card h3{font-size:1.15rem;font-weight:500;margin:.8rem 0 0}
 .card small{display:block;color:var(--muted);direction:ltr;letter-spacing:.08em;margin-bottom:.6rem}
 footer{margin-top:5rem;background:var(--ink);color:#fff;text-align:center;padding:3rem 1rem}
 footer img{height:56px;filter:invert(1);margin-bottom:1rem}
@@ -52,6 +68,9 @@ footer p{margin:0 0 1.2rem;opacity:.8}
 .lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.7rem;color:#fff;max-height:100%}
 #li{max-height:66vh;max-width:92vw;aspect-ratio:3/5;object-fit:cover}
 .th{display:flex;gap:8px}
+.pics{display:flex;gap:10px;max-width:94vw;overflow-x:auto;scroll-snap-type:x mandatory}
+.pics img{flex:none;height:78vh;max-width:46vw;aspect-ratio:3/5;object-fit:cover;scroll-snap-align:center}
+@media(max-width:700px){.pics img{width:84vw;max-width:none;height:auto;max-height:72vh}}
 .th img{width:48px;aspect-ratio:3/5;object-fit:cover;cursor:pointer;opacity:.45;border:2px solid transparent}
 .th img.on{opacity:1;border-color:#fff}
 .lb h3{margin:0;font-weight:500}
@@ -64,15 +83,17 @@ button:focus-visible,a:focus-visible,.th img:focus-visible{outline:2px solid #88
 </head>
 <body>
 <header class="top"><img src="logo.png" alt="Hot Heels"><a class="pill" id="msg" href="#">تواصلي معانا</a></header>
-<section class="hero" id="hero"><div class="txt"><h1>سهرتك تبدأ من هنا</h1><p>فساتين سواريه · توصيل لكل المحافظات</p><a class="pill white" href="#all">شوفي الفساتين</a></div></section>
+<section class="hero" id="hero"><div class="txt"><h1>سهرتك تبدأ من هنا</h1><p>فساتين سواريه</p><a class="pill white" href="#all">شوفي الفساتين</a></div></section>
 <section class="strip" aria-label="وصل حديثاً"><div class="run" id="run"></div></section>
 <main class="wrap" id="all">
 <h2>كل الفساتين</h2>
 <div class="chips" id="chips"></div>
+<div class="bar"><span class="cnt" id="cnt"></span><label>الترتيب<select id="sort"><option value="">المقترح</option><option value="new">الجديد الأول</option></select></label><div class="views" id="views" aria-label="طريقة العرض"></div></div>
 <div class="grid" id="grid"></div>
+<button class="pill ghost more" id="more"></button>
 </main>
 <footer><img src="logo.png" alt=""><p>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</p><a class="pill white" id="msg2" href="#">ابعتيلنا على ماسنجر</a></footer>
-<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lx" aria-label="إغلاق">×</button><button class="ar p" id="lp" aria-label="السابق">›</button><button class="ar n" id="ln" aria-label="التالي">‹</button><figure><img id="li" alt=""><div class="th" id="th"></div><h3 id="lt"></h3><button class="pill white" id="la">اسألي على السعر</button></figure></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lx" aria-label="إغلاق">×</button><button class="ar p" id="lp" aria-label="السابق">›</button><button class="ar n" id="ln" aria-label="التالي">‹</button><figure><div class="pics" id="pics"></div><h3 id="lt"></h3><button class="pill white" id="la">اسألي على السعر</button></figure></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 // ====== عدّلي هنا ======
@@ -121,51 +142,72 @@ async function ask(d){
 const img = (d, lazy=true, src=d.img) => { const i = new Image(); i.src = src; i.alt = d.name; if (lazy) i.loading = "lazy"; return i; };
 DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
 [...DRESSES, ...DRESSES].forEach(d => { const i = img(d); i.onclick = () => openLb(DRESSES.indexOf(d), DRESSES); $("run").appendChild(i); });
-let list = DRESSES, cur = 0, side = 0;
+let list = DRESSES, cur = 0, side = 0, shown = 12, filt = "all", sortNew = false, favs = [];
+try { favs = JSON.parse(localStorage.getItem("hh-favs")) || []; } catch(e){}
+const saveFavs = () => { try { localStorage.setItem("hh-favs", JSON.stringify(favs)); } catch(e){} };
+function apply(){
+  list = filt==="all" ? DRESSES : filt==="fav" ? DRESSES.filter(d=>favs.includes(d.code)) : DRESSES.filter(d=>d.c===filt);
+  if (sortNew) list = [...list].sort((x,y)=>(y.isNew?1:0)-(x.isNew?1:0));
+  draw();
+}
 function draw(){
   $("grid").innerHTML = "";
-  list.forEach((d,k) => {
+  $("cnt").textContent = `${list.length} فستان`;
+  if (!list.length) $("grid").innerHTML = `<p class="empty">${filt==="fav" ? "دوسي على القلب ♡ في أي فستان عشان يظهر هنا" : "مفيش فساتين باللون ده دلوقتي"}</p>`;
+  list.slice(0, shown).forEach((d,k) => {
     const a = document.createElement("article"); a.className = "card";
     const ph = document.createElement("div"); ph.className = "ph";
     const b2 = img(d, true, pics(d)[1]); b2.className = "b"; b2.alt = "";
-    const n2 = document.createElement("span"); n2.className = "n2"; n2.textContent = "صورتين";
-    b2.onerror = () => { b2.remove(); n2.remove(); };
-    ph.append(img(d), b2, n2); ph.onclick = () => openLb(k, list);
+    const dots = document.createElement("span"); dots.className = "dots"; dots.innerHTML = "<b></b><b></b>";
+    b2.onerror = () => { b2.remove(); dots.remove(); };
+    ph.append(img(d), b2, dots);
+    if (d.isNew) { const n = document.createElement("span"); n.className = "badge"; n.textContent = "جديد"; ph.appendChild(n); }
+    const f = document.createElement("button"); f.className = "fav"; f.setAttribute("aria-label", "إضافة للمفضلة");
+    const paint = () => { const on = favs.includes(d.code); f.textContent = on ? "♥" : "♡"; f.setAttribute("aria-pressed", on); };
+    f.onclick = e => { e.stopPropagation(); favs = favs.includes(d.code) ? favs.filter(c=>c!==d.code) : [...favs, d.code]; saveFavs(); paint(); if (filt==="fav") apply(); };
+    paint(); ph.appendChild(f);
+    let tx = null;
+    ph.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+    ph.addEventListener("touchend", e => { if (tx!==null && Math.abs(e.changedTouches[0].clientX - tx) > 30) ph.classList.toggle("alt"); tx = null; });
+    ph.onclick = () => openLb(k, list);
     const h = document.createElement("h3"); h.textContent = d.name;
     const s = document.createElement("small"); s.textContent = d.code;
-    const b = document.createElement("button"); b.className = "pill ghost"; b.textContent = "اسألي على السعر"; b.onclick = () => ask(d);
-    a.append(ph, h, s, b); $("grid").appendChild(a);
+    a.append(ph, h, s); $("grid").appendChild(a);
   });
+  const left = list.length - shown;
+  $("more").hidden = left <= 0; $("more").textContent = `اعرضي أكتر (${left})`;
 }
-const CH = [["all","الكل"],["k","أسود وبني"],["g","أخضر"],["b","أزرق"],["p","بنفسجي"],["r","أحمر وروز"],["l","فاتح"]];
-CH.forEach(([k,t]) => {
+$("more").onclick = () => { shown += 12; draw(); };
+$("sort").onchange = e => { sortNew = e.target.value==="new"; apply(); };
+const CH = [["all","الكل"],["k","أسود وبني","#3a2a22"],["g","أخضر","#2f6b4f"],["b","أزرق","#24406e"],["p","بنفسجي","#7d5a8c"],["r","أحمر وروز","#9e1f3f"],["l","فاتح","#e8dccb"],["fav","المفضلة ♡"]];
+CH.forEach(([k,t,c]) => {
   const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", k==="all");
-  b.onclick = () => { [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); list = k==="all" ? DRESSES : DRESSES.filter(d=>d.c===k); draw(); };
+  if (c) { const i = document.createElement("i"); i.style.background = c; b.prepend(i); }
+  b.onclick = () => { [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); filt = k; shown = 12; apply(); };
   $("chips").appendChild(b);
 });
-draw();
+const wide = innerWidth >= 760, V = wide ? [2,3,4] : [1,2], def = wide ? (innerWidth >= 1080 ? 4 : 3) : 2;
+V.forEach(n => {
+  const b = document.createElement("button"); b.setAttribute("aria-label", `${n} في الصف`); b.innerHTML = "<i></i>".repeat(n);
+  b.onclick = () => { $("grid").style.setProperty("--cols", n); [...$("views").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); };
+  $("views").appendChild(b); if (n===def) b.click();
+});
+apply();
 let lbList = DRESSES;
 function openLb(k, src){ lbList = src; cur = k; side = 0; showLb(); $("lb").classList.add("on"); }
 function showLb(){
-  const d = lbList[cur], p = pics(d);
-  $("li").src = p[side]; $("li").alt = d.name; $("lt").textContent = `${d.name} · ${d.code}`; $("la").onclick = () => ask(d);
-  $("th").innerHTML = "";
-  p.forEach((s,i) => {
-    const t = new Image(); t.src = s; t.alt = `صورة ${i+1}`; t.tabIndex = 0; if (i===side) t.className = "on";
-    t.onclick = t.onkeydown = e => { if (e.key && e.key!=="Enter") return; side = i; showLb(); };
-    t.onerror = () => { t.remove(); if ($("th").children.length < 2) $("th").innerHTML = ""; };
-    $("th").appendChild(t);
-  });
+  const d = lbList[cur];
+  $("pics").innerHTML = ""; $("pics").scrollLeft = 0;
+  pics(d).forEach((src,i) => { const t = new Image(); t.src = src; t.alt = `${d.name} - صورة ${i+1}`; if (i) t.onerror = () => t.remove(); $("pics").appendChild(t); });
+  $("lt").textContent = `${d.name} · ${d.code}`; $("la").onclick = () => ask(d);
 }
 const mv = s => { cur = (cur + s + lbList.length) % lbList.length; side = 0; showLb(); };
-const flip = () => { if ($("th").children.length > 1) { side = 1 - side; showLb(); } };
-$("li").onclick = flip;
 $("lx").onclick = () => $("lb").classList.remove("on");
 $("lp").onclick = () => mv(-1); $("ln").onclick = () => mv(1);
 $("lb").onclick = e => { if (e.target === $("lb")) $("lb").classList.remove("on"); };
-document.addEventListener("keydown", e => { if (!$("lb").classList.contains("on")) return; if (e.key==="Escape") $("lb").classList.remove("on"); if (e.key==="ArrowLeft") mv(1); if (e.key==="ArrowRight") mv(-1); if (e.key==="ArrowUp"||e.key==="ArrowDown") flip(); });
+document.addEventListener("keydown", e => { if (!$("lb").classList.contains("on")) return; if (e.key==="Escape") $("lb").classList.remove("on"); if (e.key==="ArrowLeft") mv(1); if (e.key==="ArrowRight") mv(-1); });
 let sx = null;
-$("lb").addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
+$("lb").addEventListener("touchstart", e => sx = e.target.closest(".pics") ? null : e.touches[0].clientX, {passive:true});
 $("lb").addEventListener("touchend", e => { if (sx===null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) mv(dx > 0 ? 1 : -1); sx = null; });
 </script>
 </body>
