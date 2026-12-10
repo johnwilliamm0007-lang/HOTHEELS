@@ -4,70 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hot Heels | فساتين سواريه</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Hot Heels evening dresses boutique catalog. Visitors browse soiree dresses in a sliding showcase and a gallery, then ask about a price on Facebook Messenger. Black and white minimal boutique look.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF7F2;--card:#FFFFFF;--ink:#1D1915;--muted:#6E6558;--rose:#A8803A;--rose-soft:#EFE6D6;--line:#E6DCCB;color-scheme:light;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110E;--card:#1E1A16;--ink:#F2EBDF;--muted:#B3A792;--rose:#CDA75E;--rose-soft:#2A241D;--line:#362F26;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14110E;--card:#1E1A16;--ink:#F2EBDF;--muted:#B3A792;--rose:#CDA75E;--rose-soft:#2A241D;--line:#362F26;color-scheme:dark}
+:root{--bg:#FFFFFF;--card:#F4F4F4;--ink:#111111;--muted:#6B6B6B;--gold:#111111;--line:#E6E6E6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
-header{text-align:center;padding:1.5rem 1rem .5rem}
-.logo{font-family:"Aref Ruqaa",serif;font-size:2.4rem;margin:0;color:var(--rose)}
-.tag{margin:0;color:var(--muted);font-size:.95rem}
-main{max-width:1100px;margin:0 auto;padding:1rem}
-.slider{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/8;min-height:380px;background:var(--rose-soft)}
-.track{display:flex;height:100%;transition:transform .5s ease}
-.slide{min-width:100%;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:1rem;padding:1.2rem 3.2rem;color:var(--ink)}
-.slide .spic{background:var(--card);height:100%;max-height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px}
-.slide .spic img{width:100%;height:100%;object-fit:cover;object-position:top}.slide .spic svg{height:80%;opacity:.55}
-.slide .sp{font-weight:700;font-size:1.3rem;margin:.4rem 0}
-.slide .order{padding:.5rem 1.2rem;align-self:start}
-.stext{display:flex;flex-direction:column;align-items:flex-start}
-.slide h2{font-family:"Aref Ruqaa",serif;font-size:clamp(1.7rem,5vw,3rem);margin:0;line-height:1.2}
-.slide p{margin:.3rem 0 0;font-size:1.05rem;max-width:30ch}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#2E1A24;font-size:1.3rem;cursor:pointer}
-.prev{right:10px}.next{left:10px}
-.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
-.dots button{width:8px;height:8px;border-radius:50%;border:0;background:rgba(255,255,255,.5);padding:0;cursor:pointer}
-.dots button[aria-current="true"]{background:#fff;width:22px;border-radius:4px}
-h3.sec{font-family:"Aref Ruqaa",serif;font-size:1.8rem;margin:2rem 0 1rem}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.pic{aspect-ratio:3/4;background:var(--rose-soft);display:flex;align-items:center;justify-content:center}
-.pic img{width:100%;height:100%;object-fit:cover}
-.pic svg{width:45%;opacity:.55}
-.info{padding:.7rem .8rem .9rem;display:flex;flex-direction:column;gap:.2rem;flex:1}
-.name{font-weight:700;margin:0}
-.code{font-size:.8rem;color:var(--muted)}
-.price{color:var(--rose);font-weight:700;font-size:1.1rem}
-.sizes{font-size:.8rem;color:var(--muted)}
-.order{margin-top:auto;border:0;border-radius:10px;padding:.6rem;background:var(--rose);color:#14110E;font:inherit;font-weight:700;cursor:pointer}
-.order:hover{filter:brightness(1.08)}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.7rem 1.2rem;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
+header{text-align:center;padding:2.2rem 1rem 1.6rem;border-bottom:1px solid var(--line)}
+.logo{margin:0;line-height:0}.logo img{height:clamp(70px,14vw,110px);width:auto}
+.tag{margin:.2rem 0 0;color:var(--muted);letter-spacing:.05em}
+main{max-width:1180px;margin:0 auto;padding:0 1rem}
+h2{font-family:"El Messiri",serif;font-weight:500;font-size:1.6rem;margin:2.4rem 0 1.1rem;text-align:center}
+h2::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin:.5rem auto 0}
+.show{position:relative}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 78%;scroll-snap-align:center;position:relative;border-radius:6px;overflow:hidden}
+@media(min-width:700px){.slide{flex-basis:40%}}
+@media(min-width:1000px){.slide{flex-basis:31%}}
+.slide img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block}
+.cap{position:absolute;inset:auto 0 0 0;padding:3rem 1rem 1rem;background:linear-gradient(transparent,rgba(10,8,6,.9));text-align:center}
+.cap p{color:#fff;margin:0 0 .6rem;font-family:"El Messiri",serif;font-size:1.1rem}
+.nav{position:absolute;top:45%;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.9);color:#111;font-size:1.3rem;cursor:pointer}
+.nav.p{right:-6px}.nav.n{left:-6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.item{text-align:center}
+.item img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;border-radius:6px;background:var(--card)}
+.item .nm{margin:.7rem 0 0;font-size:.98rem}
+.item .cd{display:block;color:var(--muted);font-size:.8rem;direction:ltr}
+.btn{margin-top:.6rem;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:.9rem;padding:.45rem 1.1rem;border-radius:999px;cursor:pointer}
+.btn:hover{background:#111;color:#fff}.cap .btn{background:#fff;color:#111;border-color:#fff}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+footer{text-align:center;color:var(--muted);padding:3rem 1rem 2rem;margin-top:3rem;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:.7rem 1.2rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
-@media (max-width:600px){.slide{padding:1rem 2.8rem;gap:.6rem}.slide h2{font-size:1.4rem}.slide .code{font-size:.72rem}}
-@media (prefers-reduced-motion:reduce){.track{transition:none}}
+@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header>
-<h1 class="logo" style="font-family:'Cormorant Garamond',serif;letter-spacing:.08em;direction:ltr">HOT HEELS</h1>
-<p class="tag">فساتين سواريه وسهرة · توصيل لكل المحافظات</p>
-</header>
+<header><h1 class="logo"><img src="images/logo.png" alt="Hot Heels"></h1><p class="tag">فساتين سواريه · توصيل لكل المحافظات</p></header>
 <main>
-<section class="slider" aria-label="وصل حديثاً">
+<h2>وصل حديثاً</h2>
+<section class="show" aria-label="وصل حديثاً">
 <div class="track" id="track"></div>
-<button class="arrow prev" id="prev" aria-label="السابق">&#8250;</button>
-<button class="arrow next" id="next" aria-label="التالي">&#8249;</button>
-<div class="dots" id="dots"></div>
+<button class="nav p" id="prev" aria-label="السابق">&#8250;</button>
+<button class="nav n" id="next" aria-label="التالي">&#8249;</button>
 </section>
-<h3 class="sec">كل الفساتين</h3>
+<h2>كل الفساتين</h2>
 <div class="grid" id="grid"></div>
 </main>
 <footer>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</footer>
@@ -75,8 +60,6 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.9rem}
 <script>
 // ====== عدّلي هنا ======
 const PAGE = "YOUR_PAGE_USERNAME"; // اسم صفحة الفيس من اللينك
-
-// img: لينك صورة الفستان (سيبيه فاضي لحد ما تحطي الصور)
 // isNew: true يعني الفستان يظهر في السلايدر اللي فوق
 const DRESSES = [
   { code: "HH-01", name: "فستان ستان زيتي مطرز فضي", img: "images/hh-01.jpg" },
@@ -106,72 +89,42 @@ const DRESSES = [
   { code: "HH-25", name: "فستان بيج ساتان كورسيه", img: "images/hh-25.jpg" }
 ];
 // =======================
-
-const dressIcon = '<svg viewBox="0 0 60 100" fill="#2E1A24"><path d="M22 2h16l-2 12 8 10-6 10 18 62H4l18-62-6-10 8-10z"/></svg>';
-const money = n => n.toLocaleString("ar-EG") + " ج.م";
-
-const grid = document.getElementById("grid");
-DRESSES.forEach(d => grid.appendChild(makeCard(d)));
-
-
-function makeCard(d){
-  const el = document.createElement("article");
-  el.className = "item";
-  el.innerHTML = `<div class="pic">${d.img ? `<img src="${d.img}" alt="${d.name}" loading="lazy">` : dressIcon}</div>
-  <div class="info"><p class="name"></p><span class="code">كود: ${d.code}</span>
-  
-  <button class="order">اسألي على السعر</button></div>`;
-  el.querySelector(".name").textContent = d.name;
-  el.querySelector(".order").onclick = () => order(d);
-  return el;
-}
-
 const toast = document.getElementById("toast");
-function showToast(t){ toast.textContent = t; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"), 3500); }
-async function order(d){
-  const msg = `عايزة أعرف سعر ${d.name} (كود ${d.code})`;
-  try { await navigator.clipboard.writeText(msg); showToast("اتنسخ كود الفستان، الصقيه في الرسالة"); }
-  catch(e){ showToast(`ابعتي الكود ده في الرسالة: ${d.code}`); }
+function say(t){ toast.textContent = t; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"), 3500); }
+async function ask(d){
+  try { await navigator.clipboard.writeText(`عايزة أعرف سعر ${d.name} (كود ${d.code})`); say("اتنسخ كود الفستان، الصقيه في الرسالة"); }
+  catch(e){ say(`ابعتي الكود ده في الرسالة: ${d.code}`); }
   setTimeout(()=>window.open(`https://m.me/${PAGE}`, "_blank"), 700);
 }
-
-const track = document.getElementById("track"), dots = document.getElementById("dots");
-let cur = 0, timer;
-const FEAT = DRESSES.filter(d => d.isNew);
-FEAT.forEach((d,i) => {
-  const sl = document.createElement("div");
-  sl.className = "slide"; 
-  sl.innerHTML = `<div class="stext"><h2></h2><span class="code">كود: ${d.code}</span><button class="order" style="margin-top:.7rem">اسألي على السعر</button></div>
-  <div class="spic">${d.img ? `<img src="${d.img}" alt="">` : dressIcon}</div>`;
-  sl.querySelector("h2").textContent = d.name;
-  sl.querySelector(".order").onclick = () => order(d);
-  track.appendChild(sl);
-  const b = document.createElement("button");
-  b.setAttribute("aria-label", "شريحة " + (i+1));
-  b.onclick = () => go(i, true);
-  dots.appendChild(b);
-});
-function go(i, user){
-  cur = (i + FEAT.length) % FEAT.length;
-  track.style.transform = `translateX(${cur * 100}%)`;
-  [...dots.children].forEach((b,k)=>b.setAttribute("aria-current", k===cur));
-  if (user) start();
+function el(d, cls){
+  const a = document.createElement("article"); a.className = cls;
+  const img = document.createElement("img"); img.src = d.img; img.alt = d.name; img.loading = "lazy";
+  const b = document.createElement("button"); b.className = "btn"; b.textContent = "اسألي على السعر"; b.onclick = () => ask(d);
+  if (cls === "slide") {
+    const c = document.createElement("div"); c.className = "cap";
+    const p = document.createElement("p"); p.textContent = d.name; c.append(p, b); a.append(img, c);
+  } else {
+    const n = document.createElement("p"); n.className = "nm"; n.textContent = d.name;
+    const k = document.createElement("span"); k.className = "cd"; k.textContent = d.code;
+    a.append(img, n, k, b);
+  }
+  return a;
 }
-function start(){
-  clearInterval(timer);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(()=>go(cur+1), 5000);
+const grid = document.getElementById("grid"), track = document.getElementById("track");
+DRESSES.forEach(d => grid.appendChild(el(d, "item")));
+DRESSES.filter(d => d.isNew).forEach(d => track.appendChild(el(d, "slide")));
+function step(dir){
+  const w = track.firstElementChild.offsetWidth + 14;
+  const end = Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 5;
+  if (dir > 0 && end) track.scrollTo({left:0}); else track.scrollBy({left: -dir * w});
 }
-document.getElementById("next").onclick = () => go(cur+1, true);
-document.getElementById("prev").onclick = () => go(cur-1, true);
-let sx = null;
-track.addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
-track.addEventListener("touchend", e => {
-  if (sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx;
-  if (Math.abs(dx) > 40) go(cur + (dx > 0 ? 1 : -1), true);
-  sx = null;
-});
-go(0); start();
+let t;
+function auto(){ clearInterval(t); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(()=>step(1), 4000); }
+document.getElementById("next").onclick = () => { step(1); auto(); };
+document.getElementById("prev").onclick = () => { step(-1); auto(); };
+track.addEventListener("touchstart", () => clearInterval(t), {passive:true});
+track.addEventListener("touchend", auto);
+auto();
 </script>
 </body>
 </html>
