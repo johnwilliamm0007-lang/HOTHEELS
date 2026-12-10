@@ -4,127 +4,144 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hot Heels | فساتين سواريه</title>
-<meta name="claude:search" content="Hot Heels evening dresses boutique catalog. Visitors browse soiree dresses in a sliding showcase and a gallery, then ask about a price on Facebook Messenger. Black and white minimal boutique look.">
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white. A hero of featured gowns, a continuously moving dress strip, a gallery filtered by color, and a large photo view with a button to ask the price on Messenger.">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FFFFFF;--card:#F4F4F4;--ink:#111111;--muted:#6B6B6B;--gold:#111111;--line:#E6E6E6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
-header{text-align:center;padding:2.2rem 1rem 1.6rem;border-bottom:1px solid var(--line)}
-.logo{margin:0;line-height:0}.logo img{height:clamp(70px,14vw,110px);width:auto}
-.tag{margin:.2rem 0 0;color:var(--muted);letter-spacing:.05em}
-main{max-width:1180px;margin:0 auto;padding:0 1rem}
-h2{font-family:"El Messiri",serif;font-weight:500;font-size:1.6rem;margin:2.4rem 0 1.1rem;text-align:center}
-h2::after{content:"";display:block;width:40px;height:1px;background:var(--gold);margin:.5rem auto 0}
-.show{position:relative}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.slide{flex:0 0 78%;scroll-snap-align:center;position:relative;border-radius:6px;overflow:hidden}
-@media(min-width:700px){.slide{flex-basis:40%}}
-@media(min-width:1000px){.slide{flex-basis:31%}}
-.slide img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block}
-.cap{position:absolute;inset:auto 0 0 0;padding:3rem 1rem 1rem;background:linear-gradient(transparent,rgba(10,8,6,.9));text-align:center}
-.cap p{color:#fff;margin:0 0 .6rem;font-family:"El Messiri",serif;font-size:1.1rem}
-.nav{position:absolute;top:45%;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,255,255,.9);color:#111;font-size:1.3rem;cursor:pointer}
-.nav.p{right:-6px}.nav.n{left:-6px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.item{text-align:center}
-.item img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;border-radius:6px;background:var(--card)}
-.item .nm{margin:.7rem 0 0;font-size:.98rem}
-.item .cd{display:block;color:var(--muted);font-size:.8rem;direction:ltr}
-.btn{margin-top:.6rem;border:1px solid var(--gold);background:transparent;color:var(--gold);font:inherit;font-size:.9rem;padding:.45rem 1.1rem;border-radius:999px;cursor:pointer}
-.btn:hover{background:#111;color:#fff}.cap .btn{background:#fff;color:#111;border-color:#fff}
-button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-footer{text-align:center;color:var(--muted);padding:3rem 1rem 2rem;margin-top:3rem;border-top:1px solid var(--line)}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:.7rem 1.2rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
+:root{--ink:#0E0E0E;--paper:#FFFFFF;--soft:#F3F1EE;--muted:#77726C;--line:#E4E1DC;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1.2rem .7rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top img{height:40px}
+.pill{border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:500;padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;text-decoration:none;font-size:.92rem}
+.pill.ghost{background:transparent;color:var(--ink)}
+.pill.white{background:#fff;color:var(--ink);border-color:#fff}
+.hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ink)}
+.hero img{width:100%;height:min(78vh,56vw);object-fit:cover;object-position:top;display:block;filter:brightness(.82)}
+.hero .txt{position:absolute;inset:auto 0 0;padding:4rem 1rem 2.4rem;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.2rem,6vw,4.4rem);margin:0;line-height:1.1}
+.hero p{margin:.4rem 0 1.2rem;opacity:.9}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img:not(:first-child){display:none}.hero img{height:82vh}}
+.strip{overflow:hidden;padding:2.6rem 0;border-bottom:1px solid var(--line)}
+.run{display:flex;gap:12px;width:max-content;animation:run 60s linear infinite}
+.strip:hover .run{animation-play-state:paused}
+.run img{height:300px;aspect-ratio:3/5;object-fit:cover;cursor:pointer}
+@keyframes run{to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.run{animation:none}}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.2rem}
+h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:center;margin:3rem 0 .4rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:1rem 0 2rem}
+.chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:.4rem 1rem;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{text-align:center}
+.ph{overflow:hidden;background:var(--soft);cursor:pointer}
+.ph img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.05)}
+.card h3{font-size:1rem;font-weight:500;margin:.8rem 0 0}
+.card small{display:block;color:var(--muted);direction:ltr;letter-spacing:.08em;margin-bottom:.6rem}
+footer{margin-top:5rem;background:var(--ink);color:#fff;text-align:center;padding:3rem 1rem}
+footer img{height:56px;filter:invert(1);margin-bottom:1rem}
+footer p{margin:0 0 1.2rem;opacity:.8}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;padding:1rem}
+.lb.on{display:flex}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;color:#fff;max-height:100%}
+.lb img{max-height:78vh;max-width:92vw;aspect-ratio:3/5;object-fit:cover}
+.lb h3{margin:0;font-weight:500}
+.lb .x,.lb .ar{position:absolute;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;padding:.5rem 1rem}
+.lb .x{top:calc(.5rem + env(safe-area-inset-top,0px));left:.5rem}.lb .ar.p{right:.3rem;top:45%}.lb .ar.n{left:.3rem;top:45%}
+.toast{position:fixed;z-index:60;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border:1px solid var(--ink);padding:.7rem 1.2rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
-@media(prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
+button:focus-visible,a:focus-visible{outline:2px solid #888;outline-offset:2px}
 </style>
 </head>
 <body>
-<header><h1 class="logo"><img src="logo.png" alt="Hot Heels"></h1><p class="tag">فساتين سواريه · توصيل لكل المحافظات</p></header>
-<main>
-<h2>وصل حديثاً</h2>
-<section class="show" aria-label="وصل حديثاً">
-<div class="track" id="track"></div>
-<button class="nav p" id="prev" aria-label="السابق">&#8250;</button>
-<button class="nav n" id="next" aria-label="التالي">&#8249;</button>
-</section>
+<header class="top"><img src="logo.png" alt="Hot Heels"><a class="pill" id="msg" href="#">تواصلي معانا</a></header>
+<section class="hero" id="hero"><div class="txt"><h1>سهرتك تبدأ من هنا</h1><p>فساتين سواريه · توصيل لكل المحافظات</p><a class="pill white" href="#all">شوفي الفساتين</a></div></section>
+<section class="strip" aria-label="وصل حديثاً"><div class="run" id="run"></div></section>
+<main class="wrap" id="all">
 <h2>كل الفساتين</h2>
+<div class="chips" id="chips"></div>
 <div class="grid" id="grid"></div>
 </main>
-<footer>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</footer>
+<footer><img src="logo.png" alt=""><p>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</p><a class="pill white" id="msg2" href="#">ابعتيلنا على ماسنجر</a></footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lx" aria-label="إغلاق">×</button><button class="ar p" id="lp" aria-label="السابق">›</button><button class="ar n" id="ln" aria-label="التالي">‹</button><figure><img id="li" alt=""><h3 id="lt"></h3><button class="pill white" id="la">اسألي على السعر</button></figure></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 // ====== عدّلي هنا ======
 const PAGE = "YOUR_PAGE_USERNAME"; // اسم صفحة الفيس من اللينك
-// isNew: true يعني الفستان يظهر في السلايدر اللي فوق
+// isNew: true يعني الفستان يظهر في الصور الكبيرة اللي فوق
+// c = اللون: k أسود وبني، g أخضر، b أزرق، p بنفسجي، r أحمر وروز، l فاتح
 const DRESSES = [
-  { code: "HH-01", name: "فستان ستان زيتي مطرز فضي", img: "hh-01.jpg" },
-  { code: "HH-02", isNew: true, name: "فستان نبيتي مطرز بذيل", img: "hh-02.jpg" },
-  { code: "HH-03", name: "فستان بترولي شيفون مطرز", img: "hh-03.jpg" },
-  { code: "HH-04", isNew: true, name: "فستان كحلي مطرز دهبي بذيل", img: "hh-04.jpg" },
-  { code: "HH-05", name: "فستان أسود مطرز", img: "hh-05.jpg" },
-  { code: "HH-06", name: "فستان رمادي ستان مطرز", img: "hh-06.jpg" },
-  { code: "HH-07", name: "فستان كحلي شيفون مطرز", img: "hh-07.jpg" },
-  { code: "HH-08", name: "فستان موف شيفون مطرز", img: "hh-08.jpg" },
-  { code: "HH-09", isNew: true, name: "فستان أخضر زمردي كتف واحد", img: "hh-09.jpg" },
-  { code: "HH-10", isNew: true, name: "فستان فوشيا هالتر بليسيه", img: "hh-10.jpg" },
-  { code: "HH-11", name: "فستان لبني شيفون بأكمام", img: "hh-11.jpg" },
-  { code: "HH-12", isNew: true, name: "فستان زيتي فاتح مطرز بأكمام", img: "hh-12.jpg" },
-  { code: "HH-13", name: "فستان أخضر غامق شيفون مطرز", img: "hh-13.jpg" },
-  { code: "HH-14", isNew: true, name: "فستان أوف وايت دانتيل بأكمام", img: "hh-14.jpg" },
-  { code: "HH-15", name: "فستان بني مطرز بالكامل", img: "hh-15.jpg" },
-  { code: "HH-16", name: "فستان أسود بتطريز دهبي", img: "hh-16.jpg" },
-  { code: "HH-17", name: "فستان بني ستان", img: "hh-17.jpg" },
-  { code: "HH-18", name: "فستان بنفسجي غامق مطرز", img: "hh-18.jpg" },
-  { code: "HH-19", name: "فستان أخضر فاتح مطرز بأكمام", img: "hh-19.jpg" },
-  { code: "HH-20", name: "فستان أزرق مطرز", img: "hh-20.jpg" },
-  { code: "HH-21", name: "فستان روز مطرز", img: "hh-21.jpg" },
-  { code: "HH-22", name: "فستان بني غامق مطرز", img: "hh-22.jpg" },
-  { code: "HH-23", name: "فستان موف مطرز بكشكشة", img: "hh-23.jpg" },
-  { code: "HH-24", name: "فستان بينك فاتح كورسيه", img: "hh-24.jpg" },
-  { code: "HH-25", name: "فستان بيج ساتان كورسيه", img: "hh-25.jpg" }
+  { code: "HH-01", name: "فستان ستان زيتي مطرز فضي", c: "g", img: "hh-01.jpg" },
+  { code: "HH-02", isNew: true, name: "فستان نبيتي مطرز بذيل", c: "r", img: "hh-02.jpg" },
+  { code: "HH-03", name: "فستان بترولي شيفون مطرز", c: "g", img: "hh-03.jpg" },
+  { code: "HH-04", isNew: true, name: "فستان كحلي مطرز دهبي بذيل", c: "b", img: "hh-04.jpg" },
+  { code: "HH-05", name: "فستان أسود مطرز", c: "k", img: "hh-05.jpg" },
+  { code: "HH-06", name: "فستان رمادي ستان مطرز", c: "l", img: "hh-06.jpg" },
+  { code: "HH-07", name: "فستان كحلي شيفون مطرز", c: "b", img: "hh-07.jpg" },
+  { code: "HH-08", name: "فستان موف شيفون مطرز", c: "p", img: "hh-08.jpg" },
+  { code: "HH-09", isNew: true, name: "فستان أخضر زمردي كتف واحد", c: "g", img: "hh-09.jpg" },
+  { code: "HH-10", isNew: true, name: "فستان فوشيا هالتر بليسيه", c: "r", img: "hh-10.jpg" },
+  { code: "HH-11", name: "فستان لبني شيفون بأكمام", c: "b", img: "hh-11.jpg" },
+  { code: "HH-12", isNew: true, name: "فستان زيتي فاتح مطرز بأكمام", c: "g", img: "hh-12.jpg" },
+  { code: "HH-13", name: "فستان أخضر غامق شيفون مطرز", c: "g", img: "hh-13.jpg" },
+  { code: "HH-14", isNew: true, name: "فستان أوف وايت دانتيل بأكمام", c: "l", img: "hh-14.jpg" },
+  { code: "HH-15", name: "فستان بني مطرز بالكامل", c: "k", img: "hh-15.jpg" },
+  { code: "HH-16", name: "فستان أسود بتطريز دهبي", c: "k", img: "hh-16.jpg" },
+  { code: "HH-17", name: "فستان بني ستان", c: "k", img: "hh-17.jpg" },
+  { code: "HH-18", name: "فستان بنفسجي غامق مطرز", c: "p", img: "hh-18.jpg" },
+  { code: "HH-19", name: "فستان أخضر فاتح مطرز بأكمام", c: "g", img: "hh-19.jpg" },
+  { code: "HH-20", name: "فستان أزرق مطرز", c: "b", img: "hh-20.jpg" },
+  { code: "HH-21", name: "فستان روز مطرز", c: "r", img: "hh-21.jpg" },
+  { code: "HH-22", name: "فستان بني غامق مطرز", c: "k", img: "hh-22.jpg" },
+  { code: "HH-23", name: "فستان موف مطرز بكشكشة", c: "p", img: "hh-23.jpg" },
+  { code: "HH-24", name: "فستان بينك فاتح كورسيه", c: "l", img: "hh-24.jpg" },
+  { code: "HH-25", name: "فستان بيج ساتان كورسيه", c: "l", img: "hh-25.jpg" }
 ];
 // =======================
-const toast = document.getElementById("toast");
-function say(t){ toast.textContent = t; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"), 3500); }
+const $ = id => document.getElementById(id), M = `https://m.me/${PAGE}`;
+$("msg").href = $("msg2").href = M; $("msg").target = $("msg2").target = "_blank";
+const say = t => { $("toast").textContent = t; $("toast").classList.add("show"); setTimeout(()=>$("toast").classList.remove("show"), 3500); };
 async function ask(d){
   try { await navigator.clipboard.writeText(`عايزة أعرف سعر ${d.name} (كود ${d.code})`); say("اتنسخ كود الفستان، الصقيه في الرسالة"); }
   catch(e){ say(`ابعتي الكود ده في الرسالة: ${d.code}`); }
-  setTimeout(()=>window.open(`https://m.me/${PAGE}`, "_blank"), 700);
+  setTimeout(()=>window.open(M, "_blank"), 700);
 }
-function el(d, cls){
-  const a = document.createElement("article"); a.className = cls;
-  const img = document.createElement("img"); img.src = d.img; img.alt = d.name; img.loading = "lazy";
-  const b = document.createElement("button"); b.className = "btn"; b.textContent = "اسألي على السعر"; b.onclick = () => ask(d);
-  if (cls === "slide") {
-    const c = document.createElement("div"); c.className = "cap";
-    const p = document.createElement("p"); p.textContent = d.name; c.append(p, b); a.append(img, c);
-  } else {
-    const n = document.createElement("p"); n.className = "nm"; n.textContent = d.name;
-    const k = document.createElement("span"); k.className = "cd"; k.textContent = d.code;
-    a.append(img, n, k, b);
-  }
-  return a;
+const img = (d, lazy=true) => { const i = new Image(); i.src = d.img; i.alt = d.name; if (lazy) i.loading = "lazy"; return i; };
+DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
+[...DRESSES, ...DRESSES].forEach(d => { const i = img(d); i.onclick = () => openLb(DRESSES.indexOf(d), DRESSES); $("run").appendChild(i); });
+let list = DRESSES, cur = 0;
+function draw(){
+  $("grid").innerHTML = "";
+  list.forEach((d,k) => {
+    const a = document.createElement("article"); a.className = "card";
+    const ph = document.createElement("div"); ph.className = "ph"; ph.appendChild(img(d)); ph.onclick = () => openLb(k, list);
+    const h = document.createElement("h3"); h.textContent = d.name;
+    const s = document.createElement("small"); s.textContent = d.code;
+    const b = document.createElement("button"); b.className = "pill ghost"; b.textContent = "اسألي على السعر"; b.onclick = () => ask(d);
+    a.append(ph, h, s, b); $("grid").appendChild(a);
+  });
 }
-const grid = document.getElementById("grid"), track = document.getElementById("track");
-DRESSES.forEach(d => grid.appendChild(el(d, "item")));
-DRESSES.filter(d => d.isNew).forEach(d => track.appendChild(el(d, "slide")));
-function step(dir){
-  const w = track.firstElementChild.offsetWidth + 14;
-  const end = Math.abs(track.scrollLeft) + track.clientWidth >= track.scrollWidth - 5;
-  if (dir > 0 && end) track.scrollTo({left:0}); else track.scrollBy({left: -dir * w});
-}
-let t;
-function auto(){ clearInterval(t); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(()=>step(1), 4000); }
-document.getElementById("next").onclick = () => { step(1); auto(); };
-document.getElementById("prev").onclick = () => { step(-1); auto(); };
-track.addEventListener("touchstart", () => clearInterval(t), {passive:true});
-track.addEventListener("touchend", auto);
-auto();
+const CH = [["all","الكل"],["k","أسود وبني"],["g","أخضر"],["b","أزرق"],["p","بنفسجي"],["r","أحمر وروز"],["l","فاتح"]];
+CH.forEach(([k,t]) => {
+  const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", k==="all");
+  b.onclick = () => { [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); list = k==="all" ? DRESSES : DRESSES.filter(d=>d.c===k); draw(); };
+  $("chips").appendChild(b);
+});
+draw();
+let lbList = DRESSES;
+function openLb(k, src){ lbList = src; cur = k; showLb(); $("lb").classList.add("on"); }
+function showLb(){ const d = lbList[cur]; $("li").src = d.img; $("li").alt = d.name; $("lt").textContent = `${d.name} · ${d.code}`; $("la").onclick = () => ask(d); }
+const mv = s => { cur = (cur + s + lbList.length) % lbList.length; showLb(); };
+$("lx").onclick = () => $("lb").classList.remove("on");
+$("lp").onclick = () => mv(-1); $("ln").onclick = () => mv(1);
+$("lb").onclick = e => { if (e.target === $("lb")) $("lb").classList.remove("on"); };
+document.addEventListener("keydown", e => { if (!$("lb").classList.contains("on")) return; if (e.key==="Escape") $("lb").classList.remove("on"); if (e.key==="ArrowLeft") mv(1); if (e.key==="ArrowRight") mv(-1); });
+let sx = null;
+$("lb").addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
+$("lb").addEventListener("touchend", e => { if (sx===null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) mv(dx > 0 ? 1 : -1); sx = null; });
 </script>
 </body>
 </html>
