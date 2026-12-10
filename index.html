@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hot Heels | فساتين سواريه</title>
-<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white. A hero of featured gowns, a continuously moving dress strip, a gallery with color filters, favorites, sort, a column-count switch, new badges, photo dots and a load-more button, and a large view that shows both photos of a dress side by side and a button to ask the price on Messenger.">
+<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white. A hero of featured gowns with a December sale banner of up to 70% off, a continuously moving dress strip, a gallery with color filters, favorites, sort, a column-count switch, new badges, photo dots and a load-more button, and a large view that shows both photos of a dress side by side and a button to ask the price on Messenger.">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0E0E0E;--paper:#FFFFFF;--soft:#F3F1EE;--muted:#77726C;--line:#E4E1DC;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -19,7 +19,13 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"Tajawal",sys
 .hero img{width:100%;height:min(78vh,56vw);object-fit:cover;object-position:top;display:block;filter:brightness(.82)}
 .hero .txt{position:absolute;inset:auto 0 0;padding:4rem 1rem 2.4rem;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
 .hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.2rem,6vw,4.4rem);margin:0;line-height:1.1}
-.hero p{margin:.4rem 0 1.2rem;opacity:.9}
+.hero p{margin:.4rem 0 1rem;opacity:.9}
+.hero .txt{padding-top:9rem;background:linear-gradient(transparent,rgba(0,0,0,.55) 35%,rgba(0,0,0,.85))}
+.kick{display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:.2rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.big{display:block;font-family:"Abril Fatface",serif;font-size:clamp(5rem,15vw,10rem);line-height:.95;direction:ltr;letter-spacing:.02em}
+.tags{display:flex;justify-content:center;gap:8px;margin-bottom:1.3rem}
+.tags span{border-bottom:1px solid rgba(255,255,255,.6);padding:0 .3rem;font-size:.9rem}
+.note{display:block;margin-top:.9rem;font-size:.82rem;opacity:.7}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero img:not(:first-child){display:none}.hero img{height:82vh}}
 .strip{overflow:hidden;padding:2.6rem 0;border-bottom:1px solid var(--line)}
 .run{display:flex;gap:12px;width:max-content;animation:run 60s linear infinite}
@@ -83,7 +89,7 @@ button:focus-visible,a:focus-visible,.th img:focus-visible{outline:2px solid #88
 </head>
 <body>
 <header class="top"><img src="logo.png" alt="Hot Heels"><a class="pill" id="msg" href="#">تواصلي معانا</a></header>
-<section class="hero" id="hero"><div class="txt"><h1>سهرتك تبدأ من هنا</h1><p>فساتين سواريه</p><a class="pill white" href="#all">شوفي الفساتين</a></div></section>
+<section class="hero" id="hero"><div class="txt"><span class="kick">عروض شهر ديسمبر ✨</span><h1>خصومات تصل إلى<span class="big">70%</span></h1><p>على مجموعة مختارة من فساتين السهرة من HOT HEELS</p><div class="tags"><span>قطع محدودة</span><span>مقاسات محدودة</span></div><a class="pill white" href="#all">اختاري فستانك قبل ما يفوتك</a><small class="note">الخصم متاح حتى نفاد الكمية</small></div></section>
 <section class="strip" aria-label="وصل حديثاً"><div class="run" id="run"></div></section>
 <main class="wrap" id="all">
 <h2>كل الفساتين</h2>
