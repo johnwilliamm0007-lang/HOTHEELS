@@ -85,17 +85,18 @@ footer .soc{margin-top:1.2rem}
 .pgt .bk{border:1px solid #555;border-radius:999px;padding:.35rem 1.1rem;font-size:.92rem}
 .pgt span{font-family:"Abril Fatface",serif;letter-spacing:.12em;direction:ltr;cursor:default}
 .pgm{display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:1.2rem 1rem 1rem}
-.pics{display:flex;gap:10px;justify-content:center;max-width:100%;overflow-x:auto;scroll-snap-type:x mandatory}
-.pics img{flex:none;height:min(76vh,900px);aspect-ratio:3/5;object-fit:cover;scroll-snap-align:center;background:#1a1a1a}
+.pics{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.pics img{width:min(520px,92vw);aspect-ratio:3/5;object-fit:cover;border-radius:36px;background:#1a1a1a;display:block}
 .inf{text-align:center}
 .inf h1{font-family:"Aref Ruqaa",serif;font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 1rem;line-height:1.25}
 .inf .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.inf .btns .pill{min-width:170px}
+.inf .btns .pill{min-width:170px}.inf .btns .out{min-width:0;width:46px;height:46px;padding:0;font-size:1.3rem;line-height:1}
 .inf .pill.out{background:transparent;color:#fff;border-color:#666}
 .inf .pill.out[aria-pressed="true"]{color:#ff8fa8;border-color:#ff8fa8}
+.feat{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem}.feat span{border:1px solid #444;border-radius:999px;padding:.2rem .9rem;font-size:.85rem;opacity:.9}
 .ar{position:fixed;top:50%;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:rgba(14,14,14,.7);color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
 .ar.p{right:14px}.ar.n{left:14px}
-@media(max-width:800px){.pics{justify-content:flex-start}.pics img{height:auto;width:82vw;max-height:70vh}.ar{top:42%;width:38px;height:38px}}
+@media(max-width:800px){.ar{top:42%;width:38px;height:38px}}
 .rel{max-width:1200px;margin:0 auto;padding:2rem 1.4rem calc(3rem + env(safe-area-inset-bottom,0px))}
 .rel h4{font-family:"Aref Ruqaa",serif;font-size:1.6rem;margin:0 0 1rem;text-align:center}
 .rr{display:flex;gap:12px;overflow-x:auto;padding-bottom:.6rem}
@@ -127,8 +128,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #888;outline-offset:2px}
 <div class="soc"><a class="pill white" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill white" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk">→ رجوع للفساتين</button></div>
-<div class="pgm"><div class="pics" id="pics"></div>
-<div class="inf"><h1 id="nm"></h1><div class="btns"><button class="pill white" id="ask">اسألي على السعر</button><button class="pill out" id="fv">♡ المفضلة</button></div></div></div>
+<div class="pgm"><div class="inf"><h1 id="nm"></h1><div class="btns"><button class="pill white" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div><div class="feat"><span>جميع المقاسات متاحة</span><span>متاح إجراء أي تعديلات</span><span>متاح للمحجبات</span></div></div><div class="pics" id="pics"></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><div class="rr" id="rr"></div></div>
 </div>
@@ -240,7 +240,7 @@ function showD(d){
   cur = d; $("pg").scrollTop = 0; $("pics").innerHTML = ""; $("pics").scrollLeft = 0;
   pics(d).forEach((src,i) => { const t = new Image(); t.src = src; t.alt = `${d.name} - صورة ${i+1}`; if (i) t.onerror = () => t.remove(); $("pics").appendChild(t); });
   $("nm").textContent = d.name;
-  const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥ في المفضلة" : "♡ المفضلة"; $("fv").setAttribute("aria-pressed", on); };
+  const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥" : "♡"; $("fv").setAttribute("aria-pressed", on); };
   $("fv").onclick = () => { toggleFav(d.code); paint(); draw(); }; paint();
   $("ask").onclick = () => ask(d);
   $("rr").innerHTML = "";
