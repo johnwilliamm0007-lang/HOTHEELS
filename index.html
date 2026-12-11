@@ -105,11 +105,27 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 }
 .toast{position:fixed;z-index:60;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border:1px solid var(--ink);padding:.7rem 1.2rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
+
+.hb{display:flex;gap:8px;flex-wrap:wrap}.pill.line{background:transparent;color:#fff;border-color:#fff}
+@media(max-width:800px){.hb{justify-content:center}}
+.sc{position:fixed;inset:0;z-index:70;background:#000;color:#fff;display:none}.sc.on{display:block}
+.sf{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.sl{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;justify-content:center;overflow:hidden}
+.im{position:relative;height:100%;width:min(100vw,60dvh)}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.im img.on{opacity:1}
+.cap{position:absolute;inset:auto 0 0;padding:7rem 1.2rem calc(1.6rem + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.cap h2{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.25 "Aref Ruqaa",serif;margin:0}.cap p{margin:0;color:var(--gold);direction:ltr}
+.cap .btns{margin-top:.6rem;width:min(420px,100%)}
+.sb{position:fixed;top:0;inset-inline:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1rem .7rem;background:linear-gradient(rgba(0,0,0,.7),transparent);pointer-events:none}
+.sb>*{pointer-events:auto}.sb span{direction:ltr;font:400 1rem "Abril Fatface",serif;letter-spacing:.1em}
+.sb button{font:inherit;color:#fff;background:rgba(0,0,0,.4);border:1px solid #666;border-radius:999px;padding:.3rem 1rem;cursor:pointer}
+.sb button[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold)}
+.sb div{display:flex;gap:8px}
 </style>
 </head>
 <body>
 <header class="top"><img src="logo.png" alt="Hot Heels"><div><a class="pill ghost" href="en.html" hreflang="en" lang="en">EN</a><a class="pill ghost" href="#stores">الفروع</a><a class="pill" id="msg" href="#">تواصلي معانا</a></div></header>
-<section class="hero"><div class="ht"><p class="s">عروض ديسمبر</p><h1>خصومات تصل إلى</h1><span class="big">70%</span><p>على مجموعة مختارة من فساتين السهرة. قطع ومقاسات محدودة.</p><div><a class="pill light" href="#all">اختاري فستانك</a></div><small>الخصم متاح حتى نفاد الكمية</small></div><div class="hp" id="hp"></div></section>
+<section class="hero"><div class="ht"><p class="s">عروض ديسمبر</p><h1>خصومات تصل إلى</h1><span class="big">70%</span><p>على مجموعة مختارة من فساتين السهرة. قطع ومقاسات محدودة.</p><div class="hb"><button class="pill light" id="sc-open">عرض سريع ▶</button><a class="pill line" href="#all">اختاري فستانك</a></div><small>الخصم متاح حتى نفاد الكمية</small></div><div class="hp" id="hp"></div></section>
 <div class="tick" aria-hidden="true"><div>خصومات حتى 70% ✦ قطع محدودة ✦ فساتين سواريه ✦ فرعين في الإسكندرية ✦ خصومات حتى 70% ✦ قطع محدودة ✦ فساتين سواريه ✦ فرعين في الإسكندرية ✦ خصومات حتى 70% ✦ قطع محدودة ✦ فساتين سواريه ✦ فرعين في الإسكندرية ✦</div></div>
 <main class="wrap">
 <h2>وصل حديثاً</h2><div class="rail" id="run"></div>
@@ -133,6 +149,7 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><h4>فساتين ممكن تعجبك</h4><div class="rr" id="rr"></div></div>
 </div>
+<div class="sc" id="sc" role="dialog" aria-modal="true" aria-label="عرض سريع"><div class="sb"><div><button id="sc-x">إغلاق ✕</button><button id="sc-auto" aria-pressed="false">تشغيل تلقائي</button></div><span id="sc-n"></span></div><div class="sf" id="sf"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 const PAGE = "100087484302867";
@@ -266,6 +283,33 @@ $("pv").onclick = () => go(-1); $("nx").onclick = () => go(1);
 $("bk").onclick = () => { if (pushed) { pushed = false; history.back(); } else location.hash = "all"; };
 addEventListener("hashchange", route);
 document.addEventListener("keydown", e => { if (!$("pg").classList.contains("on")) return; if (e.key==="Escape") $("bk").click(); if (e.key==="ArrowLeft") go(1); if (e.key==="ArrowRight") go(-1); });
+
+const sc=$("sc"),sf=$("sf");let order=[],io,altT,autoT,curI=0;
+function activate(s){
+  curI=+s.dataset.i;$("sc-n").textContent=`${curI+1} / ${order.length}`;clearInterval(altT);
+  const d=order[curI],box=s.querySelector(".im");
+  if(box.children.length<2){const b=new Image();b.alt="";b.onload=()=>box.appendChild(b);b.src=pics(d)[1];}
+  altT=setInterval(()=>{const m=box.querySelectorAll("img");if(m.length<2)return;m[0].classList.toggle("on");m[1].classList.toggle("on");},1800);
+}
+function buildShow(){
+  sf.innerHTML="";order=[...DRESSES.filter(d=>d.isNew),...DRESSES.filter(d=>!d.isNew)];io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&activate(e.target)),{root:sf,threshold:.6});
+  order.forEach((d,i)=>{
+    const s=document.createElement("section");s.className="sl";s.dataset.i=i;
+    const box=document.createElement("div");box.className="im";
+    const a=new Image();a.alt=d.name;a.className="on";a.loading=i<2?"eager":"lazy";a.onerror=()=>{a.onerror=null;a.src=th(d.img);};a.src=d.img;box.appendChild(a);
+    const cap=document.createElement("div");cap.className="cap";
+    cap.innerHTML=`<h2></h2><p></p><div class="btns"><button class="pill light">اسألي على السعر</button><button class="pill line">التفاصيل</button></div>`;
+    cap.querySelector("h2").textContent=d.name;cap.querySelector("p").textContent=d.code;
+    const [b1,b2]=cap.querySelectorAll("button");b1.onclick=()=>ask(d);b2.onclick=()=>{closeShow();openD(d.code,DRESSES);};
+    s.append(box,cap);sf.appendChild(s);io.observe(s);
+  });
+}
+function openShow(){buildShow();sc.classList.add("on");document.body.style.overflow="hidden";sf.scrollTop=0;}
+function closeShow(){sc.classList.remove("on");clearInterval(altT);clearInterval(autoT);autoT=null;$("sc-auto").setAttribute("aria-pressed","false");$("sc-auto").textContent="تشغيل تلقائي";if(!$("pg").classList.contains("on"))document.body.style.overflow="";}
+$("sc-open").onclick=openShow;$("sc-x").onclick=closeShow;
+$("sc-auto").onclick=()=>{const on=!autoT;if(on){autoT=setInterval(()=>{sf.children[(curI+1)%order.length].scrollIntoView({behavior:"smooth"});},4500);}else{clearInterval(autoT);autoT=null;}$("sc-auto").setAttribute("aria-pressed",on);$("sc-auto").textContent=on?"إيقاف":"تشغيل تلقائي";};
+document.addEventListener("keydown",e=>{if(!sc.classList.contains("on"))return;if(e.key==="Escape")closeShow();if(e.key==="ArrowDown")sf.children[Math.min(curI+1,order.length-1)].scrollIntoView({behavior:"smooth"});if(e.key==="ArrowUp")sf.children[Math.max(curI-1,0)].scrollIntoView({behavior:"smooth"});});
 start(); route();
 </script>
 </body>
