@@ -255,6 +255,30 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 @media(max-width:800px){.hf{width:100%}.hp .hc{left:10%;right:38%}}
 
 .hf{clip-path:polygon(0 0,95% 0,66% 100%,0 100%)}
+
+/* هيرو: الصورة بقطع مائل هو نفسه الفاصل بينها وبين النص */
+.hero{display:flex;position:relative;grid-template-columns:none}
+.hero .hp{position:absolute;top:0;bottom:0;left:0;width:60%;display:block;min-height:0;background:#050505;clip-path:polygon(0 0,100% 0,calc(100% - 140px) 100%,0 100%)}
+.hero .hf{width:100%;height:100%;clip-path:none}.hero .hf::after{display:none}
+.hero .hp img{transform:none;animation:none;object-position:50% 8%}
+.hero::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:var(--gold);pointer-events:none;clip-path:polygon(calc(100% - 5px) 0,100% 0,calc(100% - 135px) 100%,calc(100% - 140px) 100%)}
+.hero .ht{position:relative;z-index:1;width:40%;margin-left:auto;margin-right:0}
+.hero .big{font-size:clamp(6rem,14vw,13rem)}
+.hero .hp .hc{inset:auto auto 0 0;width:min(70%,520px);padding:5rem 2rem 1.6rem;flex-direction:column;align-items:flex-start;gap:.2rem}
+html[dir=ltr] .hero .hp{left:auto;right:0;clip-path:polygon(0 0,100% 0,100% 100%,140px 100%)}
+html[dir=ltr] .hero::after{left:auto;right:0;clip-path:polygon(0 0,5px 0,145px 100%,140px 100%)}
+html[dir=ltr] .hero .ht{margin-left:0;margin-right:auto}
+html[dir=ltr] .hero .hp .hc{inset:auto 0 0 auto}
+@media(max-width:800px){
+ .hero{flex-direction:column}
+ .hero .hp{position:relative;width:100%;height:62vh;order:-1;clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),0 100%)}
+ .hero::after{width:auto;right:0;bottom:auto;height:62vh;clip-path:polygon(0 calc(100% - 3px),100% calc(100% - 51px),100% calc(100% - 48px),0 100%)}
+ .hero .ht{width:100%;margin:0;padding-top:2rem}
+ .hero .hp .hc{width:100%;padding-bottom:4rem}
+ html[dir=ltr] .hero .hp{left:auto;right:auto;clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),0 100%)}
+ html[dir=ltr] .hero::after{left:0;right:0;clip-path:polygon(0 calc(100% - 3px),100% calc(100% - 51px),100% calc(100% - 48px),0 100%)}
+ html[dir=ltr] .hero .hp .hc{inset:auto auto 0 0}
+}
 </style>
 </head>
 <body>
