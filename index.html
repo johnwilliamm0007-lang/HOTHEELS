@@ -221,6 +221,11 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
  .vw .fr:nth-child(1){grid-column:1;grid-row:1}
  .vw .side{position:sticky;top:72px;align-self:start}
 }
+
+@media(min-width:861px){
+ .vw .side{position:static;align-self:stretch}
+ .vw .sk{position:sticky;top:72px}
+}
 </style>
 </head>
 <body>
@@ -244,8 +249,8 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk">رجوع للفساتين</button></div>
 <div class="vw"><div class="stage" id="stage"><div class="trk" id="trk"></div><span class="hint">اضغطي على الصورة للتكبير</span><div class="dots2" id="dots2"></div><button class="nxp" id="nxp"></button></div><div class="thumbs" id="thumbs"></div>
-<div class="side"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
-<div class="alt"><span aria-hidden="true">✂</span><b>متاح إجراء أي تعديلات</b></div></div></div>
+<div class="side"><div class="sk"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
+<div class="alt"><span aria-hidden="true">✂</span><b>متاح إجراء أي تعديلات</b></div></div></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><h4>فساتين ممكن تعجبك</h4><div class="rr" id="rr"></div></div>
 </div>
