@@ -37,7 +37,7 @@ h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:ce
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:1rem 0 2rem}
 .chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:.4rem 1rem;border-radius:999px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:28px 14px}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:14px}
 .chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-block:1px solid var(--line);padding:.6rem 0;margin-bottom:1.4rem;font-size:.9rem}
 .bar select{font:inherit;border:1px solid var(--line);background:#fff;padding:.3rem .6rem;border-radius:6px;margin-inline-start:4px}
@@ -62,8 +62,6 @@ h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:ce
 .ph img.b{position:absolute;inset:0;height:100%;opacity:0}
 .card:hover .ph img{transform:scale(1.05)}
 .card:hover .ph img.b{opacity:1}
-.card h3{font-size:1.15rem;font-weight:500;margin:.8rem 0 0}
-.card small{display:block;color:var(--muted);direction:ltr;letter-spacing:.08em;margin-bottom:.6rem}
 /* الفروع */
 .stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:1.6rem}
 .st{border:1px solid var(--ink);padding:1.6rem;text-align:center}
@@ -210,9 +208,7 @@ function draw(){
     ph.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
     ph.addEventListener("touchend", e => { if (tx!==null && Math.abs(e.changedTouches[0].clientX - tx) > 30) ph.classList.toggle("alt"); tx = null; });
     ph.onclick = () => openD(d.code, list);
-    const h = document.createElement("h3"); h.textContent = d.name;
-    const s = document.createElement("small"); s.textContent = d.code;
-    a.append(ph, h, s); $("grid").appendChild(a);
+    a.append(ph); $("grid").appendChild(a);
   });
   const left = list.length - shown;
   $("more").hidden = left <= 0; $("more").textContent = `اعرضي أكتر (${left})`;
