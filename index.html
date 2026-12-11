@@ -4,75 +4,141 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hot Heels | فساتين سواريه</title>
-<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white. A hero of featured gowns, a continuously moving dress strip, a gallery filtered by color, and a large photo view with a button to ask the price on Messenger.">
+<meta name="claude:search" content="Hot Heels evening dress boutique catalog in black and white with Alexandria branch addresses and phones. A hero with a December sale banner, a moving dress strip, a filterable gallery, and a full-page dark detail view for each dress with two photos, thumbnails, related dresses and a button to ask the price on Messenger.">
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0E0E0E;--paper:#FFFFFF;--soft:#F3F1EE;--muted:#77726C;--line:#E4E1DC;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.6}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1.2rem .7rem;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top img{height:40px}
-.pill{border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:500;padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;text-decoration:none;font-size:.92rem}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1.2rem .7rem;background:#fff;border-bottom:1px solid var(--line)}
+.top img{height:40px}.top div{display:flex;gap:8px}
+.pill{border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:500;padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;text-decoration:none;font-size:.92rem;display:inline-block}
 .pill.ghost{background:transparent;color:var(--ink)}
 .pill.white{background:#fff;color:var(--ink);border-color:#fff}
 .hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ink)}
-.hero img{width:100%;height:min(78vh,56vw);object-fit:cover;object-position:top;display:block;filter:brightness(.82)}
-.hero .txt{position:absolute;inset:auto 0 0;padding:4rem 1rem 2.4rem;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.hero img{width:100%;height:min(78vh,56vw);object-fit:cover;object-position:top;display:block}
+.hero .txt{position:absolute;inset:auto 0 0;padding:9rem 1rem 2.4rem;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6) 35%,rgba(0,0,0,.88))}
 .hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.2rem,6vw,4.4rem);margin:0;line-height:1.1}
-.hero p{margin:.4rem 0 1.2rem;opacity:.9}
+.hero p{margin:.4rem 0 1rem;opacity:.9}
+.kick{display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:.2rem 1rem;font-size:.95rem;margin-bottom:.8rem}
+.big{display:block;font-family:"Abril Fatface",serif;font-size:clamp(5rem,15vw,10rem);line-height:.95;direction:ltr;letter-spacing:.02em}
+.tags{display:flex;justify-content:center;gap:8px;margin-bottom:1.3rem}
+.tags span{border-bottom:1px solid rgba(255,255,255,.6);padding:0 .3rem;font-size:.9rem}
+.note{display:block;margin-top:.9rem;font-size:.82rem;opacity:.7}
 @media(max-width:700px){.hero{grid-template-columns:1fr}.hero img:not(:first-child){display:none}.hero img{height:82vh}}
 .strip{overflow:hidden;padding:2.6rem 0;border-bottom:1px solid var(--line)}
-.run{display:flex;gap:12px;width:max-content;animation:run 60s linear infinite}
+.run{display:flex;gap:12px;width:max-content;animation:run 60s linear infinite;will-change:transform}
 .strip:hover .run{animation-play-state:paused}
 .run img{height:300px;aspect-ratio:3/5;object-fit:cover;cursor:pointer}
 @keyframes run{to{transform:translateX(50%)}}
 @media(prefers-reduced-motion:reduce){.run{animation:none}}
-.wrap{max-width:1200px;margin:0 auto;padding:0 1.2rem}
+.wrap{max-width:1520px;margin:0 auto;padding:0 1.2rem}
 h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:center;margin:3rem 0 .4rem}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:1rem 0 2rem}
 .chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:.4rem 1rem;border-radius:999px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
-@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1080px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:14px}
+.chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-block:1px solid var(--line);padding:.6rem 0;margin-bottom:1.4rem;font-size:.9rem}
+.bar select{font:inherit;border:1px solid var(--line);background:#fff;padding:.3rem .6rem;border-radius:6px;margin-inline-start:4px}
+.cnt{color:var(--muted)}
+.views{display:flex;gap:4px}
+.views button{border:1px solid var(--line);background:#fff;padding:.4rem .5rem;cursor:pointer;display:flex;gap:2px;border-radius:6px}
+.views i{width:4px;height:14px;background:var(--line)}
+.views button[aria-pressed="true"]{border-color:var(--ink)}.views button[aria-pressed="true"] i{background:var(--ink)}
+.badge{position:absolute;top:8px;right:8px;z-index:2;background:var(--ink);color:#fff;font-size:.72rem;padding:.1rem .6rem}
+.fav{position:absolute;top:6px;left:6px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem;line-height:1}
+.fav[aria-pressed="true"]{color:#9e1f3f}
+.dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:5px}
+.dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.dots b:first-child,.card:hover .dots b:last-child,.ph.alt .dots b:last-child{background:#fff}
+.card:hover .dots b:first-child,.ph.alt .dots b:first-child{background:rgba(255,255,255,.55)}
+.ph.alt img.b{opacity:1}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 0}
+.more{display:block;margin:2.4rem auto 0}
 .card{text-align:center}
-.ph{overflow:hidden;background:var(--soft);cursor:pointer}
-.ph img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;transition:transform .6s ease}
+.ph{position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
+.ph img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;transition:transform .6s ease,opacity .5s ease}
+.ph img.b{position:absolute;inset:0;height:100%;opacity:0}
 .card:hover .ph img{transform:scale(1.05)}
-.card h3{font-size:1rem;font-weight:500;margin:.8rem 0 0}
-.card small{display:block;color:var(--muted);direction:ltr;letter-spacing:.08em;margin-bottom:.6rem}
+.card:hover .ph img.b{opacity:1}
+/* الفروع */
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:1.6rem}
+.st{border:1px solid var(--ink);padding:1.6rem;text-align:center}
+.st h3{font-family:"Aref Ruqaa",serif;font-size:1.6rem;margin:0 0 .6rem}
+.st p{margin:.2rem 0 1rem;color:var(--muted)}
+.st .tel{display:block;font-family:"Abril Fatface",serif;font-size:1.5rem;direction:ltr;letter-spacing:.06em;color:var(--ink);text-decoration:none;margin-bottom:1rem}
+.st .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
 footer{margin-top:5rem;background:var(--ink);color:#fff;text-align:center;padding:3rem 1rem}
 footer img{height:56px;filter:invert(1);margin-bottom:1rem}
 footer p{margin:0 0 1.2rem;opacity:.8}
-.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;padding:1rem}
-.lb.on{display:flex}
-.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:.8rem;color:#fff;max-height:100%}
-.lb img{max-height:78vh;max-width:92vw;aspect-ratio:3/5;object-fit:cover}
-.lb h3{margin:0;font-weight:500}
-.lb .x,.lb .ar{position:absolute;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer;padding:.5rem 1rem}
-.lb .x{top:calc(.5rem + env(safe-area-inset-top,0px));left:.5rem}.lb .ar.p{right:.3rem;top:45%}.lb .ar.n{left:.3rem;top:45%}
+footer .soc{margin-top:1.2rem}
+/* صفحة الفستان */
+.pg{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;overflow-y:auto;display:none;overscroll-behavior:contain}
+.pg.on{display:block;animation:pgin .45s ease}
+@keyframes pgin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.pgt{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(.6rem + env(safe-area-inset-top,0px)) 1.2rem .6rem;background:rgba(14,14,14,.95);border-bottom:1px solid #2a2a2a}
+.pgt button,.pgt span{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
+.pgt .bk{border:1px solid #555;border-radius:999px;padding:.35rem 1.1rem;font-size:.92rem}
+.pgt span{font-family:"Abril Fatface",serif;letter-spacing:.12em;direction:ltr;cursor:default}
+.pgm{display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:1.2rem 1rem 1rem}
+.pics{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
+.pics img{width:min(520px,92vw);aspect-ratio:3/5;object-fit:cover;border-radius:36px;background:#1a1a1a;display:block}
+.inf{text-align:center}
+.inf h1{font-family:"Aref Ruqaa",serif;font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 1rem;line-height:1.25}
+.inf .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.inf .btns .pill{min-width:170px}.inf .btns .out{min-width:0;width:46px;height:46px;padding:0;font-size:1.3rem;line-height:1}
+.inf .pill.out{background:transparent;color:#fff;border-color:#666}
+.inf .pill.out[aria-pressed="true"]{color:#ff8fa8;border-color:#ff8fa8}
+.feat{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem}.feat span{border:1px solid #444;border-radius:999px;padding:.2rem .9rem;font-size:.85rem;opacity:.9}
+.ar{position:fixed;top:50%;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:rgba(14,14,14,.7);color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+.ar.p{right:14px}.ar.n{left:14px}
+@media(max-width:800px){.ar{top:42%;width:38px;height:38px}}
+.rel{max-width:1200px;margin:0 auto;padding:2rem 1.4rem calc(3rem + env(safe-area-inset-bottom,0px))}
+.rel h4{font-family:"Aref Ruqaa",serif;font-size:1.6rem;margin:0 0 1rem;text-align:center}
+.rr{display:flex;gap:12px;overflow-x:auto;padding-bottom:.6rem}
+.rr img{flex:none;width:150px;aspect-ratio:3/5;object-fit:cover;cursor:pointer;opacity:.85}
+.rr img:hover{opacity:1}
 .toast{position:fixed;z-index:60;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border:1px solid var(--ink);padding:.7rem 1.2rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
 button:focus-visible,a:focus-visible{outline:2px solid #888;outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="top"><img src="logo.png" alt="Hot Heels"><a class="pill" id="msg" href="#">تواصلي معانا</a></header>
-<section class="hero" id="hero"><div class="txt"><h1>سهرتك تبدأ من هنا</h1><p>فساتين سواريه · توصيل لكل المحافظات</p><a class="pill white" href="#all">شوفي الفساتين</a></div></section>
+<header class="top"><img src="logo.png" alt="Hot Heels"><div><a class="pill ghost" href="en.html" hreflang="en" lang="en">EN</a><a class="pill ghost" href="#stores">الفروع</a><a class="pill" id="msg" href="#">تواصلي معانا</a></div></header>
+<section class="hero" id="hero"><div class="txt"><span class="kick">عروض شهر ديسمبر ✨</span><h1>خصومات تصل إلى<span class="big">70%</span></h1><p>على مجموعة مختارة من فساتين السهرة من HOT HEELS</p><div class="tags"><span>قطع محدودة</span><span>مقاسات محدودة</span></div><a class="pill white" href="#all">اختاري فستانك قبل ما يفوتك</a><small class="note">الخصم متاح حتى نفاد الكمية</small></div></section>
 <section class="strip" aria-label="وصل حديثاً"><div class="run" id="run"></div></section>
 <main class="wrap" id="all">
 <h2>كل الفساتين</h2>
 <div class="chips" id="chips"></div>
+<div class="bar"><span class="cnt" id="cnt"></span><label>الترتيب<select id="sort"><option value="">المقترح</option><option value="new">الجديد الأول</option></select></label><div class="views" id="views" aria-label="طريقة العرض"></div></div>
 <div class="grid" id="grid"></div>
+<button class="pill ghost more" id="more"></button>
+<h2 id="stores">فروعنا في الإسكندرية</h2>
+<div class="stores">
+<div class="st"><h3>فرع سان ستيفانو</h3><p>محل 118 A، مول سان ستيفانو، منطقة Seaside، بجوار منطقة المطاعم الجديدة</p><a class="tel" href="tel:034690542">034690542</a><div class="acts"><a class="pill" href="tel:034690542">اتصلي بالفرع</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">الموقع على الخريطة</a></div></div>
+<div class="st"><h3>فرع رشدي</h3><p>22 شارع سوريا، رشدي</p><a class="tel" href="tel:01118406010">01118406010</a><div class="acts"><a class="pill" href="tel:01118406010">اتصلي بالفرع</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">الموقع على الخريطة</a></div></div>
+</div>
+<div class="soc"><a class="pill ghost" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div>
 </main>
-<footer><img src="logo.png" alt=""><p>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</p><a class="pill white" id="msg2" href="#">ابعتيلنا على ماسنجر</a></footer>
-<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="x" id="lx" aria-label="إغلاق">×</button><button class="ar p" id="lp" aria-label="السابق">›</button><button class="ar n" id="ln" aria-label="التالي">‹</button><figure><img id="li" alt=""><h3 id="lt"></h3><button class="pill white" id="la">اسألي على السعر</button></figure></div>
+<footer><img src="logo.png" alt=""><p>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</p>
+<div class="soc"><a class="pill white" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill white" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
+<div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
+<div class="pgt"><button class="bk" id="bk">→ رجوع للفساتين</button></div>
+<div class="pgm"><div class="inf"><h1 id="nm"></h1><div class="btns"><button class="pill white" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div><div class="feat"><span>جميع المقاسات متاحة</span><span>متاح إجراء أي تعديلات</span><span>متاح للمحجبات</span></div></div><div class="pics" id="pics"></div></div>
+<button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
+<div class="rel"><div class="rr" id="rr"></div></div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 // ====== عدّلي هنا ======
-const PAGE = "YOUR_PAGE_USERNAME"; // اسم صفحة الفيس من اللينك
+const PAGE = "100087484302867"; // رقم صفحة الفيس (من اللينك) أو اسمها
 // isNew: true يعني الفستان يظهر في الصور الكبيرة اللي فوق
 // c = اللون: k أسود وبني، g أخضر، b أزرق، p بنفسجي، r أحمر وروز، l فاتح
+// الصورة التانية بتتجاب لوحدها: hh-01.jpg ← hh-001.jpg
+// لو اسمها مختلف اكتبيها بإيدك: img2: "اسم-الصورة.jpg"
+// الصور المصغّرة: فولدر t/ جنب الصور، بنفس الأسماء بامتداد .webp (لو مش موجودة الموقع يرجع للصور الأصلية)
 const DRESSES = [
   { code: "HH-01", name: "فستان ستان زيتي مطرز فضي", c: "g", img: "hh-01.jpg" },
   { code: "HH-02", isNew: true, name: "فستان نبيتي مطرز بذيل", c: "r", img: "hh-02.jpg" },
@@ -102,46 +168,110 @@ const DRESSES = [
 ];
 // =======================
 const $ = id => document.getElementById(id), M = `https://m.me/${PAGE}`;
-$("msg").href = $("msg2").href = M; $("msg").target = $("msg2").target = "_blank";
+const pics = d => [d.img, d.img2 || d.img.replace(/hh-(\d+)/i, "hh-0$1")];
+const th = s => "t/" + s.replace(/\.jpe?g$/i, ".webp");
+$("msg").href = M; $("msg").target = "_blank";
 const say = t => { $("toast").textContent = t; $("toast").classList.add("show"); setTimeout(()=>$("toast").classList.remove("show"), 3500); };
 async function ask(d){
   try { await navigator.clipboard.writeText(`عايزة أعرف سعر ${d.name} (كود ${d.code})`); say("اتنسخ كود الفستان، الصقيه في الرسالة"); }
   catch(e){ say(`ابعتي الكود ده في الرسالة: ${d.code}`); }
   setTimeout(()=>window.open(M, "_blank"), 700);
 }
-const img = (d, lazy=true) => { const i = new Image(); i.src = d.img; i.alt = d.name; if (lazy) i.loading = "lazy"; return i; };
-DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
-[...DRESSES, ...DRESSES].forEach(d => { const i = img(d); i.onclick = () => openLb(DRESSES.indexOf(d), DRESSES); $("run").appendChild(i); });
-let list = DRESSES, cur = 0;
+// صورة مصغّرة؛ لو المصغّرة مش موجودة بترجع للأصلية، ولو الأصلية كمان مش موجودة يتم الإخفاء
+const img = (d, lazy=true, src=d.img, onFail) => {
+  const i = new Image(); i.alt = d.name; i.decoding = "async"; if (lazy) i.loading = "lazy";
+  let tried = false;
+  i.onerror = () => { if (!tried) { tried = true; i.src = src; } else if (onFail) onFail(i); else if (src===d.img) gone(d); };
+  i.src = th(src); return i;
+};
+let rt;
+const gone = d => { const i = DRESSES.indexOf(d); if (i < 0) return; DRESSES.splice(i, 1); clearTimeout(rt); rt = setTimeout(start, 150); };
+function start(){
+  $("hero").querySelectorAll("img").forEach(i => i.remove()); $("run").innerHTML = "";
+  DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
+  const four = DRESSES.slice(0, 12);
+  [...four, ...four].forEach(d => { const i = img(d); i.onclick = () => openD(d.code, DRESSES); $("run").appendChild(i); });
+  apply();
+}
+let list = DRESSES, shown = 12, filt = "all", sortNew = false, favs = [], dirty = false;
+try { favs = JSON.parse(localStorage.getItem("hh-favs")) || []; } catch(e){}
+const saveFavs = () => { try { localStorage.setItem("hh-favs", JSON.stringify(favs)); } catch(e){} };
+const toggleFav = c => { favs = favs.includes(c) ? favs.filter(x=>x!==c) : [...favs, c]; saveFavs(); dirty = true; };
+function apply(){
+  list = filt==="all" ? DRESSES : filt==="fav" ? DRESSES.filter(d=>favs.includes(d.code)) : DRESSES.filter(d=>d.c===filt);
+  if (sortNew) list = [...list].sort((x,y)=>(y.isNew?1:0)-(x.isNew?1:0));
+  draw();
+}
 function draw(){
   $("grid").innerHTML = "";
-  list.forEach((d,k) => {
+  $("cnt").textContent = `${list.length} فستان`;
+  if (!list.length) $("grid").innerHTML = `<p class="empty">${filt==="fav" ? "دوسي على القلب ♡ في أي فستان عشان يظهر هنا" : "مفيش فساتين باللون ده دلوقتي"}</p>`;
+  list.slice(0, shown).forEach(d => {
     const a = document.createElement("article"); a.className = "card";
-    const ph = document.createElement("div"); ph.className = "ph"; ph.appendChild(img(d)); ph.onclick = () => openLb(k, list);
-    const h = document.createElement("h3"); h.textContent = d.name;
-    const s = document.createElement("small"); s.textContent = d.code;
-    const b = document.createElement("button"); b.className = "pill ghost"; b.textContent = "اسألي على السعر"; b.onclick = () => ask(d);
-    a.append(ph, h, s, b); $("grid").appendChild(a);
+    const ph = document.createElement("div"); ph.className = "ph";
+    const dots = document.createElement("span"); dots.className = "dots"; dots.innerHTML = "<b></b><b></b>";
+    // الصورة التانية بتتحمل عند اللمس أو الـ hover بس
+    const b2 = new Image(); b2.className = "b"; b2.alt = ""; b2.decoding = "async";
+    let tried = false, started = false;
+    b2.onerror = () => { if (!tried) { tried = true; b2.src = pics(d)[1]; } else { b2.remove(); dots.remove(); } };
+    const load2 = () => { if (started) return; started = true; b2.src = th(pics(d)[1]); };
+    ph.addEventListener("mouseenter", load2, {once:true});
+    ph.addEventListener("touchstart", load2, {once:true, passive:true});
+    ph.append(img(d), b2, dots);
+    if (d.isNew) { const n = document.createElement("span"); n.className = "badge"; n.textContent = "جديد"; ph.appendChild(n); }
+    const f = document.createElement("button"); f.className = "fav"; f.setAttribute("aria-label", "إضافة للمفضلة");
+    const paint = () => { const on = favs.includes(d.code); f.textContent = on ? "♥" : "♡"; f.setAttribute("aria-pressed", on); };
+    f.onclick = e => { e.stopPropagation(); toggleFav(d.code); dirty = false; paint(); if (filt==="fav") apply(); };
+    paint(); ph.appendChild(f);
+    let tx = null;
+    ph.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
+    ph.addEventListener("touchend", e => { if (tx!==null && Math.abs(e.changedTouches[0].clientX - tx) > 30) { load2(); ph.classList.toggle("alt"); } tx = null; });
+    ph.onclick = () => openD(d.code, list);
+    a.append(ph); $("grid").appendChild(a);
   });
+  const left = list.length - shown;
+  $("more").hidden = left <= 0; $("more").textContent = `اعرضي أكتر (${left})`;
 }
-const CH = [["all","الكل"],["k","أسود وبني"],["g","أخضر"],["b","أزرق"],["p","بنفسجي"],["r","أحمر وروز"],["l","فاتح"]];
-CH.forEach(([k,t]) => {
+$("more").onclick = () => { shown += 12; draw(); };
+$("sort").onchange = e => { sortNew = e.target.value==="new"; apply(); };
+const CH = [["all","الكل"],["k","أسود وبني","#3a2a22"],["g","أخضر","#2f6b4f"],["b","أزرق","#24406e"],["p","بنفسجي","#7d5a8c"],["r","أحمر وروز","#9e1f3f"],["l","فاتح","#e8dccb"],["fav","المفضلة ♡"]];
+CH.forEach(([k,t,c]) => {
   const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", k==="all");
-  b.onclick = () => { [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); list = k==="all" ? DRESSES : DRESSES.filter(d=>d.c===k); draw(); };
+  if (c) { const i = document.createElement("i"); i.style.background = c; b.prepend(i); }
+  b.onclick = () => { [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); filt = k; shown = 12; apply(); };
   $("chips").appendChild(b);
 });
-draw();
-let lbList = DRESSES;
-function openLb(k, src){ lbList = src; cur = k; showLb(); $("lb").classList.add("on"); }
-function showLb(){ const d = lbList[cur]; $("li").src = d.img; $("li").alt = d.name; $("lt").textContent = `${d.name} · ${d.code}`; $("la").onclick = () => ask(d); }
-const mv = s => { cur = (cur + s + lbList.length) % lbList.length; showLb(); };
-$("lx").onclick = () => $("lb").classList.remove("on");
-$("lp").onclick = () => mv(-1); $("ln").onclick = () => mv(1);
-$("lb").onclick = e => { if (e.target === $("lb")) $("lb").classList.remove("on"); };
-document.addEventListener("keydown", e => { if (!$("lb").classList.contains("on")) return; if (e.key==="Escape") $("lb").classList.remove("on"); if (e.key==="ArrowLeft") mv(1); if (e.key==="ArrowRight") mv(-1); });
-let sx = null;
-$("lb").addEventListener("touchstart", e => sx = e.touches[0].clientX, {passive:true});
-$("lb").addEventListener("touchend", e => { if (sx===null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) mv(dx > 0 ? 1 : -1); sx = null; });
+const wide = innerWidth >= 760, V = wide ? [2,3,4] : [1,2], def = wide ? (innerWidth >= 1080 ? 4 : 3) : 2;
+V.forEach(n => {
+  const b = document.createElement("button"); b.setAttribute("aria-label", `${n} في الصف`); b.innerHTML = "<i></i>".repeat(n);
+  b.onclick = () => { $("grid").style.setProperty("--cols", n); [...$("views").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); };
+  $("views").appendChild(b); if (n===def) b.click();
+});
+// ====== صفحة الفستان ======
+let seq = DRESSES, cur = null, pushed = false;
+function openD(code, src){ seq = src; pushed = true; location.hash = "d-" + code; }
+function showD(d){
+  cur = d; $("pg").scrollTop = 0; $("pics").innerHTML = ""; $("pics").scrollLeft = 0;
+  // صور صفحة الفستان بالحجم الكامل
+  pics(d).forEach((src,i) => { const t = new Image(); t.src = src; t.alt = `${d.name} - صورة ${i+1}`; t.decoding = "async"; if (i) t.onerror = () => t.remove(); $("pics").appendChild(t); });
+  $("nm").textContent = d.name;
+  const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥" : "♡"; $("fv").setAttribute("aria-pressed", on); };
+  $("fv").onclick = () => { toggleFav(d.code); paint(); }; paint();
+  $("ask").onclick = () => ask(d);
+  $("rr").innerHTML = "";
+  [...DRESSES.filter(x=>x.c===d.c && x!==d), ...DRESSES.filter(x=>x.c!==d.c)].slice(0,8).forEach(x => { const i = img(x); i.onclick = () => { seq = DRESSES; location.replace("#d-" + x.code); }; $("rr").appendChild(i); });
+}
+function route(){
+  const m = location.hash.match(/^#d-(.+)$/), d = m && DRESSES.find(x=>x.code===m[1]);
+  if (d) { showD(d); $("pg").classList.add("on"); document.body.style.overflow = "hidden"; }
+  else { $("pg").classList.remove("on"); document.body.style.overflow = ""; if (dirty) { dirty = false; apply(); } }
+}
+const go = s => { const i = seq.indexOf(cur), n = seq[((i<0?0:i) + s + seq.length) % seq.length]; location.replace("#d-" + n.code); };
+$("pv").onclick = () => go(-1); $("nx").onclick = () => go(1);
+$("bk").onclick = () => { if (pushed) { pushed = false; history.back(); } else location.hash = "all"; };
+addEventListener("hashchange", route);
+document.addEventListener("keydown", e => { if (!$("pg").classList.contains("on")) return; if (e.key==="Escape") $("bk").click(); if (e.key==="ArrowLeft") go(1); if (e.key==="ArrowRight") go(-1); });
+start(); route();
 </script>
 </body>
 </html>
