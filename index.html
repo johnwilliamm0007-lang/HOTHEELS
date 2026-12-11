@@ -196,6 +196,26 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 .pg .alt{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;padding:1rem 1.1rem;background:#f7f1e6;border:1px solid var(--gold);border-inline-start-width:5px}
 .pg .alt span{font-size:1.5rem;line-height:1;color:var(--gold)}
 .pg .alt b{font:700 1.05rem/1.4 "Tajawal",sans-serif;color:var(--ink)}
+
+@media(max-width:860px){
+ .stage{height:auto;overflow:visible}
+ .trk{display:flex;flex-direction:column;gap:2px;height:auto;overflow:visible;scroll-snap-type:none;padding:0}
+ .trk:has(.fr.zoom){overflow:visible}
+ .stage .trk .fr{width:100%;height:auto;aspect-ratio:3/5;scroll-snap-align:none}
+ .pg .fr img{object-fit:cover}
+ .thumbs,.dots2,.nxp{display:none}
+ .hint{top:10px}
+}
+
+@media(min-width:861px){
+ .stage,.trk{display:contents}
+ .vw{grid-template-columns:repeat(2,minmax(0,min(44vw,720px)));column-gap:3rem;row-gap:2px;justify-content:center;align-items:start;padding-top:0}
+ .vw .fr{width:auto;height:auto;aspect-ratio:3/5}
+ .vw .fr:nth-child(1){grid-column:1;grid-row:1/span 2}
+ .vw .fr:nth-child(2){grid-column:2;grid-row:2}
+ .vw .fr:nth-child(n+3){grid-column:auto;grid-row:auto}
+ .vw .side{grid-column:2;grid-row:1;position:static;max-height:none;padding:3rem 0 1.5rem}
+}
 </style>
 </head>
 <body>
