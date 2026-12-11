@@ -257,7 +257,7 @@ const DRESSES = [
   { code: "HH-24", name: "فستان بينك فاتح كورسيه", c: "l", img: "hh-24.jpg" },
   { code: "HH-25", name: "فستان بيج ساتان كورسيه", c: "l", img: "hh-25.jpg" }
 ];
-const $ = id => document.getElementById(id), M = `https://m.me/${PAGE}`;
+const $ = id => document.getElementById(id), M = (/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || !/^\d+$/.test(PAGE)) ? `https://m.me/${PAGE}` : `https://www.facebook.com/messages/t/${PAGE}`;
 const pics = d => [d.img, d.img2 || d.img.replace(/hh-(\d+)/i, "hh-0$1")];
 const th = s => "t/" + s.replace(/\.jpe?g$/i, ".webp");
 $("msg").href = M; $("msg").target = "_blank";
