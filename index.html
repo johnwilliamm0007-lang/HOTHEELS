@@ -121,6 +121,25 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 .sb button{font:inherit;color:#fff;background:rgba(0,0,0,.4);border:1px solid #666;border-radius:999px;padding:.3rem 1rem;cursor:pointer}
 .sb button[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold)}
 .sb div{display:flex;gap:8px}
+
+.vw{display:grid;grid-template-columns:88px minmax(0,1fr) 340px;height:calc(100vh - 56px);height:calc(100dvh - 56px);gap:0}
+.stage{position:relative;overflow:hidden;background:#0b0b0b;cursor:zoom-in;grid-column:2;grid-row:1;touch-action:pan-y}
+.stage img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s ease;user-select:none;-webkit-user-drag:none}
+.stage.zoom{cursor:zoom-out}.stage.zoom img{transform:scale(2.3)}
+.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);border:1px solid #444;border-radius:999px;padding:.2rem .9rem;font-size:.85rem;pointer-events:none;transition:opacity .4s}
+.stage.zoom .hint{opacity:0}
+.thumbs{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:10px;padding:12px;overflow-y:auto}
+.thumbs img{width:100%;aspect-ratio:3/5;object-fit:cover;opacity:.5;border:2px solid transparent;cursor:pointer;border-radius:6px}
+.thumbs img.on{opacity:1;border-color:var(--gold)}
+.side{grid-column:3;grid-row:1;padding:1.6rem 1.4rem;overflow-y:auto;border-inline-start:1px solid #262626}
+.side .cd{color:var(--gold);direction:ltr;text-align:right;margin:0}
+.side h1{font:400 clamp(1.7rem,2.6vw,2.2rem)/1.3 "Aref Ruqaa",serif;margin:.2rem 0 1.2rem}
+@media(max-width:860px){
+ .vw{display:block;height:auto}
+ .stage{height:74vh;height:74dvh}
+ .thumbs{flex-direction:row;justify-content:center;padding:10px}.thumbs img{width:56px}
+ .side{padding:.6rem 1rem 1rem;border:0}
+}
 </style>
 </head>
 <body>
@@ -143,8 +162,8 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 <div class="soc"><a class="pill light" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill light" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk">رجوع للفساتين</button></div>
-<div class="pgm"><div class="pics" id="pics"></div>
-<div class="inf"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
+<div class="vw"><div class="stage" id="stage"><img id="big" alt=""><span class="hint">اضغطي على الصورة للتكبير</span></div><div class="thumbs" id="thumbs"></div>
+<div class="side"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
 <ul class="feat"><li>جميع المقاسات متاحة</li><li>متاح إجراء أي تعديلات</li><li>متاح للمحجبات</li></ul></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><h4>فساتين ممكن تعجبك</h4><div class="rr" id="rr"></div></div>
@@ -264,8 +283,12 @@ V.forEach(n => {
 let seq = DRESSES, cur = null, pushed = false;
 function openD(code, src){ seq = src; pushed = true; location.hash = "d-" + code; }
 function showD(d){
-  cur = d; $("pg").scrollTop = 0; $("pics").innerHTML = ""; $("pics").scrollLeft = 0;
-  pics(d).forEach((src,i) => { const t = new Image(); t.src = src; t.alt = `${d.name} - صورة ${i+1}`; t.decoding = "async"; if (i) t.onerror = () => t.remove(); $("pics").appendChild(t); });
+  cur = d; $("pg").scrollTop = 0; $("stage").classList.remove("zoom"); $("thumbs").innerHTML = "";
+  const ps = pics(d); let pi = 0;
+  const set = i => { pi = i; $("big").src = ps[i]; $("big").alt = d.name; [...$("thumbs").children].forEach((x,k)=>x.classList.toggle("on", k===i)); };
+  ps.forEach((src,i) => { const t = new Image(); t.alt = ""; t.onerror = () => { if (!t.f) { t.f = 1; t.src = src; } else t.remove(); }; t.src = th(src); t.onclick = () => set(i); $("thumbs").appendChild(t); });
+  set(0); new Image().src = ps[1];
+  window.__swap = () => { const n = $("thumbs").children.length; if (n > 1) set((pi + 1) % n); };
   $("nm").textContent = d.name; $("cd").textContent = d.code;
   const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥" : "♡"; $("fv").setAttribute("aria-pressed", on); };
   $("fv").onclick = () => { toggleFav(d.code); paint(); }; paint();
@@ -310,6 +333,15 @@ function closeShow(){sc.classList.remove("on");clearInterval(altT);clearInterval
 $("sc-open").onclick=openShow;$("sc-x").onclick=closeShow;
 $("sc-auto").onclick=()=>{const on=!autoT;if(on){autoT=setInterval(()=>{sf.children[(curI+1)%order.length].scrollIntoView({behavior:"smooth"});},4500);}else{clearInterval(autoT);autoT=null;}$("sc-auto").setAttribute("aria-pressed",on);$("sc-auto").textContent=on?"إيقاف":"تشغيل تلقائي";};
 document.addEventListener("keydown",e=>{if(!sc.classList.contains("on"))return;if(e.key==="Escape")closeShow();if(e.key==="ArrowDown")sf.children[Math.min(curI+1,order.length-1)].scrollIntoView({behavior:"smooth"});if(e.key==="ArrowUp")sf.children[Math.max(curI-1,0)].scrollIntoView({behavior:"smooth"});});
+
+(()=>{ const st=$("stage"); let x0=null;
+  const org=(cx,cy)=>{ const r=st.getBoundingClientRect(); $("big").style.transformOrigin=`${(cx-r.left)/r.width*100}% ${(cy-r.top)/r.height*100}%`; };
+  st.addEventListener("click",e=>{ org(e.clientX,e.clientY); st.classList.toggle("zoom"); });
+  st.addEventListener("mousemove",e=>{ if(st.classList.contains("zoom")) org(e.clientX,e.clientY); });
+  st.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
+  st.addEventListener("touchmove",e=>{ if(st.classList.contains("zoom")) org(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+  st.addEventListener("touchend",e=>{ if(x0!==null && !st.classList.contains("zoom") && Math.abs(e.changedTouches[0].clientX-x0)>50){ window.__swap&&window.__swap(); e.preventDefault(); } x0=null; });
+})();
 start(); route();
 </script>
 </body>
