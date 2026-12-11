@@ -4,216 +4,232 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hot Heels | Evening Dresses</title>
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cormorant+Garamond:wght@600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Hot Heels evening dresses in Alexandria. December sale up to 70% off.">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0E0E0E;--paper:#FFFFFF;--soft:#F3F1EE;--muted:#77726C;--line:#E4E1DC;color-scheme:light;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Jost",system-ui,sans-serif;line-height:1.6}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1.2rem .7rem;background:#fff;border-bottom:1px solid var(--line)}
-.top img{height:40px}.top div{display:flex;gap:8px}
-.pill{border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:500;padding:.5rem 1.2rem;border-radius:999px;cursor:pointer;text-decoration:none;font-size:.92rem;display:inline-block}
+:root{--ink:#050505;--paper:#fff;--soft:#f1f0ee;--mute:#6f6b66;--line:#e2dfda;--gold:#b8975a;--rose:#a3213f;color-scheme:light;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 "Tajawal",system-ui,sans-serif}
+a{color:inherit}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.pill{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 .95rem "Tajawal",sans-serif;padding:.55rem 1.3rem;border-radius:999px;cursor:pointer;text-decoration:none}
 .pill.ghost{background:transparent;color:var(--ink)}
-.pill.white{background:#fff;color:var(--ink);border-color:#fff}
-.hero{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ink)}
-.hero img{width:100%;height:min(78vh,56vw);object-fit:cover;object-position:top;display:block}
-.hero .txt{position:absolute;inset:auto 0 0;padding:9rem 1rem 2.4rem;text-align:center;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6) 35%,rgba(0,0,0,.88))}
-.hero h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(2.2rem,6vw,4.4rem);margin:0;line-height:1.1}
-.hero p{margin:.4rem 0 1rem;opacity:.9}
-.kick{display:inline-block;border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:.2rem 1rem;font-size:.95rem;margin-bottom:.8rem}
-.big{display:block;font-family:"Abril Fatface",serif;font-size:clamp(5rem,15vw,10rem);line-height:.95;letter-spacing:.02em}
-.tags{display:flex;justify-content:center;gap:8px;margin-bottom:1.3rem}
-.tags span{border-bottom:1px solid rgba(255,255,255,.6);padding:0 .3rem;font-size:.9rem}
-.note{display:block;margin-top:.9rem;font-size:.82rem;opacity:.7}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img:not(:first-child){display:none}.hero img{height:82vh}}
-.strip{overflow:hidden;padding:2.6rem 0;border-bottom:1px solid var(--line)}
-.run{display:flex;gap:12px;width:max-content;animation:run 60s linear infinite;will-change:transform}
-.strip:hover .run{animation-play-state:paused}
-.run img{height:300px;aspect-ratio:3/5;object-fit:cover;cursor:pointer}
-@keyframes run{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.run{animation:none}}
-.wrap{max-width:1520px;margin:0 auto;padding:0 1.2rem}
-h2{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(2rem,4vw,2.8rem);text-align:center;margin:3rem 0 .4rem}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:1rem 0 2rem}
-.chips button{border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:.4rem 1rem;border-radius:999px;cursor:pointer}
+.pill.light{background:#fff;color:var(--ink);border-color:#fff}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(.6rem + env(safe-area-inset-top,0px)) 1.2rem .6rem;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top img{height:38px}.top div{display:flex;gap:8px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;min-height:min(86vh,760px);background:var(--ink);color:#fff;overflow:hidden}
+.ht{display:flex;flex-direction:column;justify-content:center;padding:3rem clamp(1.4rem,6vw,5rem)}
+.ht .s{color:var(--gold);font-weight:500;margin:0}
+.ht h1{font:400 clamp(1.4rem,3vw,2rem)/1.3 "Abril Fatface",serif;margin:.2rem 0 0}
+.big{font:400 clamp(7rem,22vw,15rem)/.85 "Abril Fatface",serif;direction:ltr;text-align:left;margin:.4rem 0 1.2rem;color:#fff}
+.ht p{max-width:30ch;opacity:.85;margin:0 0 1.6rem}
+.ht small{display:block;margin-top:1rem;opacity:.6}
+.hp{display:grid;grid-template-columns:1fr 1fr;gap:6px;transform:rotate(0)}
+.hp img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.hp img:last-child{margin-top:3rem}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hp{height:60vh;order:-1}.hp img:last-child{margin-top:0}.big{text-align:center}.ht{text-align:center;align-items:center}}
+.tick{background:var(--gold);color:var(--ink);overflow:hidden;white-space:nowrap;font-weight:700;padding:.5rem 0}
+.tick div{display:inline-block;animation:tk 40s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}}
+/* new */
+.wrap{max-width:1500px;margin:0 auto;padding:0 1.2rem}
+h2{font:400 clamp(1.9rem,4vw,2.7rem)/1.2 "Abril Fatface",serif;margin:3.4rem 0 1rem}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem;scrollbar-width:thin}
+.rail figure{flex:none;width:min(240px,62vw);margin:0;scroll-snap-align:start;cursor:pointer}
+.rail img{width:100%;aspect-ratio:3/5;object-fit:cover;background:var(--soft);display:block}
+.rail figcaption{font-size:.9rem;margin-top:.4rem}
+/* toolbar */
+.tb{position:sticky;top:57px;z-index:10;background:var(--paper);border-bottom:1px solid var(--line);padding:.7rem 0;margin-bottom:1.4rem}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:.2rem}
+.chips button{flex:none;border:1px solid var(--line);background:#fff;font:inherit;font-size:.9rem;padding:.3rem .95rem;border-radius:999px;cursor:pointer}
 .chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:14px}
-.chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.15)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-block:1px solid var(--line);padding:.6rem 0;margin-bottom:1.4rem;font-size:.9rem}
-.bar select{font:inherit;border:1px solid var(--line);background:#fff;padding:.3rem .6rem;border-radius:6px;margin-inline-start:4px}
-.cnt{color:var(--muted)}
-.views{display:flex;gap:4px}
-.views button{border:1px solid var(--line);background:#fff;padding:.4rem .5rem;cursor:pointer;display:flex;gap:2px;border-radius:6px}
-.views i{width:4px;height:14px;background:var(--line)}
-.views button[aria-pressed="true"]{border-color:var(--ink)}.views button[aria-pressed="true"] i{background:var(--ink)}
-.badge{position:absolute;top:8px;left:8px;z-index:2;background:var(--ink);color:#fff;font-size:.72rem;padding:.1rem .6rem}
-.fav{position:absolute;top:6px;right:6px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem;line-height:1}
-.fav[aria-pressed="true"]{color:#9e1f3f}
-.dots{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:5px}
-.dots b{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
-.dots b:first-child,.card:hover .dots b:last-child,.ph.alt .dots b:last-child{background:#fff}
-.card:hover .dots b:first-child,.ph.alt .dots b:first-child{background:rgba(255,255,255,.55)}
-.ph.alt img.b{opacity:1}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:2rem 0}
-.more{display:block;margin:2.4rem auto 0}
-.card{text-align:center}
-.ph{position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
-.ph img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;transition:transform .6s ease,opacity .5s ease}
+.chips i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;border:1px solid rgba(0,0,0,.15)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:.6rem;font-size:.9rem;color:var(--mute)}
+.bar select{font:inherit;border:1px solid var(--line);background:#fff;padding:.2rem .5rem;border-radius:6px}
+.views{display:flex;gap:4px}.views button{border:1px solid var(--line);background:#fff;padding:.35rem .5rem;display:flex;gap:2px;border-radius:6px;cursor:pointer}
+.views i{width:4px;height:14px;background:var(--line)}.views button[aria-pressed="true"]{border-color:var(--ink)}.views button[aria-pressed="true"] i{background:var(--ink)}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));gap:22px 14px}
+.card .ph{position:relative;overflow:hidden;background:var(--soft);cursor:pointer}
+.ph img{width:100%;aspect-ratio:3/5;object-fit:cover;display:block;transition:opacity .45s}
 .ph img.b{position:absolute;inset:0;height:100%;opacity:0}
-.card:hover .ph img{transform:scale(1.05)}
-.card:hover .ph img.b{opacity:1}
-/* Branches */
-.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:1.6rem}
-.st{border:1px solid var(--ink);padding:1.6rem;text-align:center}
-.st h3{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:1.7rem;margin:0 0 .6rem}
-.st p{margin:.2rem 0 1rem;color:var(--muted)}
-.st .tel{display:block;font-family:"Abril Fatface",serif;font-size:1.5rem;letter-spacing:.06em;color:var(--ink);text-decoration:none;margin-bottom:1rem}
-.st .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
-footer{margin-top:5rem;background:var(--ink);color:#fff;text-align:center;padding:3rem 1rem}
-footer img{height:56px;filter:invert(1);margin-bottom:1rem}
-footer p{margin:0 0 1.2rem;opacity:.8}
-footer .soc{margin-top:1.2rem}
-/* Dress page */
+.card:hover .ph img.b,.ph.alt img.b{opacity:1}
+.card h3{font:500 .95rem/1.5 "Tajawal",sans-serif;margin:.6rem 0 0}
+.card small{color:var(--mute);direction:ltr;display:block;text-align:left}
+.badge{position:absolute;top:8px;right:8px;z-index:2;background:var(--gold);color:var(--ink);font-size:.75rem;font-weight:700;padding:0 .6rem}
+.fav{position:absolute;top:6px;left:6px;z-index:2;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.05rem;line-height:1}
+.fav[aria-pressed="true"]{color:var(--rose)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:2rem 0}
+.more{display:block;margin:2.4rem auto 0}
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.st{background:var(--soft);padding:1.8rem}
+.st h3{font:400 1.6rem "Abril Fatface",serif;margin:0 0 .3rem}
+.st p{margin:0 0 .8rem;color:var(--mute)}
+.st .tel{display:block;font:400 1.7rem "Abril Fatface",serif;direction:ltr;text-align:left;text-decoration:none;margin-bottom:1rem}
+.acts,.soc{display:flex;gap:8px;flex-wrap:wrap}
+.soc{justify-content:center;margin-top:1.4rem}
+footer{margin-top:4.5rem;background:var(--ink);color:#fff;text-align:center;padding:3rem 1rem calc(3rem + env(safe-area-inset-bottom,0px))}
+footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opacity:.8}
+/* detail */
 .pg{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;overflow-y:auto;display:none;overscroll-behavior:contain}
-.pg.on{display:block;animation:pgin .45s ease}
-@keyframes pgin{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-.pgt{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(.6rem + env(safe-area-inset-top,0px)) 1.2rem .6rem;background:rgba(14,14,14,.95);border-bottom:1px solid #2a2a2a}
-.pgt button{font:inherit;color:#fff;background:none;border:0;cursor:pointer}
-.pgt .bk{border:1px solid #555;border-radius:999px;padding:.35rem 1.1rem;font-size:.92rem}
-.pgm{display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:1.2rem 1rem 1rem}
-.pics{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%}
-.pics img{width:min(520px,92vw);aspect-ratio:3/5;object-fit:cover;border-radius:36px;background:#1a1a1a;display:block}
-.inf{text-align:center}
-.inf h1{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.4rem);margin:0 0 1rem;line-height:1.25}
-.inf .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.inf .btns .pill{min-width:170px}.inf .btns .out{min-width:0;width:46px;height:46px;padding:0;font-size:1.3rem;line-height:1}
-.inf .pill.out{background:transparent;color:#fff;border-color:#666}
-.inf .pill.out[aria-pressed="true"]{color:#ff8fa8;border-color:#ff8fa8}
-.feat{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem}.feat span{border:1px solid #444;border-radius:999px;padding:.2rem .9rem;font-size:.85rem;opacity:.9}
-.ar{position:fixed;top:50%;z-index:6;width:46px;height:46px;border-radius:50%;border:1px solid #555;background:rgba(14,14,14,.7);color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
-.ar.p{left:14px}.ar.n{right:14px}
-@media(max-width:800px){.ar{top:42%;width:38px;height:38px}}
-.rel{max-width:1200px;margin:0 auto;padding:2rem 1.4rem calc(3rem + env(safe-area-inset-bottom,0px))}
-.rr{display:flex;gap:12px;overflow-x:auto;padding-bottom:.6rem}
-.rr img{flex:none;width:150px;aspect-ratio:3/5;object-fit:cover;cursor:pointer;opacity:.85}
-.rr img:hover{opacity:1}
+.pg.on{display:block;animation:pgin .35s ease}
+@keyframes pgin{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.pgt{position:sticky;top:0;z-index:5;padding:calc(.6rem + env(safe-area-inset-top,0px)) 1.2rem .6rem;background:rgba(5,5,5,.92);border-bottom:1px solid #262626}
+.bk{font:inherit;color:#fff;background:none;border:1px solid #555;border-radius:999px;padding:.3rem 1.1rem;cursor:pointer}
+.pgm{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:2.5rem;max-width:1200px;margin:0 auto;padding:1.5rem 1.4rem}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics img{width:100%;aspect-ratio:3/5;object-fit:cover;background:#1a1a1a;display:block}
+.pics img:only-child{grid-column:1/-1;max-width:520px;margin:auto}
+.inf{position:sticky;top:80px;align-self:start}
+.inf .cd{color:var(--gold);direction:ltr;text-align:left;margin:0}
+.inf h1{font:400 clamp(1.7rem,3vw,2.3rem)/1.3 "Abril Fatface",serif;margin:.2rem 0 1.2rem}
+.btns{display:flex;gap:10px}.btns .pill{flex:1;text-align:center}
+.pill.out{flex:none;width:46px;padding:0;background:transparent;color:#fff;border-color:#666;font-size:1.3rem}
+.pill.out[aria-pressed="true"]{color:#ff8fa8;border-color:#ff8fa8}
+.feat{list-style:none;margin:1.4rem 0 0;padding:0;border-top:1px solid #333}
+.feat li{padding:.6rem 0;border-bottom:1px solid #333;font-size:.95rem}
+.ar{position:fixed;top:50%;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid #555;background:rgba(5,5,5,.75);color:#fff;font-size:1.6rem;cursor:pointer;line-height:1}
+.ar.p{left:12px}.ar.n{right:12px}
+.rel{max-width:1200px;margin:0 auto;padding:1rem 1.4rem calc(3rem + env(safe-area-inset-bottom,0px))}
+.rel h4{font:400 1.5rem "Abril Fatface",serif;margin:0 0 .8rem}
+.rr{display:flex;gap:12px;overflow-x:auto}
+.rr img{flex:none;width:140px;aspect-ratio:3/5;object-fit:cover;cursor:pointer;opacity:.85}.rr img:hover{opacity:1}
+@media(max-width:860px){
+ .pgm{grid-template-columns:1fr;gap:1rem;padding:1rem}
+ .pics{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px}
+ .pics img{flex:none;width:82%;scroll-snap-align:center}.pics img:only-child{width:82%}
+ .inf{position:static}.ar{top:34%;width:38px;height:38px}
+}
 .toast{position:fixed;z-index:60;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#fff;color:var(--ink);border:1px solid var(--ink);padding:.7rem 1.2rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
-button:focus-visible,a:focus-visible{outline:2px solid #888;outline-offset:2px}
+
+.hb{display:flex;gap:8px;flex-wrap:wrap}.pill.line{background:transparent;color:#fff;border-color:#fff}
+@media(max-width:800px){.hb{justify-content:center}}
+.sc{position:fixed;inset:0;z-index:70;background:#000;color:#fff;display:none}.sc.on{display:block}
+.sf{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none}
+.sl{height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;position:relative;display:flex;justify-content:center;overflow:hidden}
+.im{position:relative;height:100%;width:min(100vw,60dvh)}
+.im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}.im img.on{opacity:1}
+.cap{position:absolute;inset:auto 0 0;padding:7rem 1.2rem calc(1.6rem + env(safe-area-inset-bottom,0px));text-align:center;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column;align-items:center;gap:.3rem}
+.cap h2{font:400 clamp(1.5rem,3.4vw,2.2rem)/1.25 "Abril Fatface",serif;margin:0}.cap p{margin:0;color:var(--gold);direction:ltr}
+.cap .btns{margin-top:.6rem;width:min(420px,100%)}
+.sb{position:fixed;top:0;inset-inline:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(.7rem + env(safe-area-inset-top,0px)) 1rem .7rem;background:linear-gradient(rgba(0,0,0,.7),transparent);pointer-events:none}
+.sb>*{pointer-events:auto}.sb span{direction:ltr;font:400 1rem "Abril Fatface",serif;letter-spacing:.1em}
+.sb button{font:inherit;color:#fff;background:rgba(0,0,0,.4);border:1px solid #666;border-radius:999px;padding:.3rem 1rem;cursor:pointer}
+.sb button[aria-pressed="true"]{background:var(--gold);color:#000;border-color:var(--gold)}
+.sb div{display:flex;gap:8px}
 </style>
 </head>
 <body>
-<header class="top"><img src="logo.png" alt="Hot Heels"><div><a class="pill ghost" href="index.html" hreflang="ar" lang="ar">عربي</a><a class="pill ghost" href="#stores">Branches</a><a class="pill" id="msg" href="#">Contact us</a></div></header>
-<section class="hero" id="hero"><div class="txt"><span class="kick">December Sale ✨</span><h1>Up to<span class="big">70% off</span></h1><p>On a selected collection of HOT HEELS evening dresses</p><div class="tags"><span>Limited pieces</span><span>Limited sizes</span></div><a class="pill white" href="#all">Pick your dress before it's gone</a><small class="note">Discount valid while stock lasts</small></div></section>
-<section class="strip" aria-label="New arrivals"><div class="run" id="run"></div></section>
-<main class="wrap" id="all">
-<h2>All Dresses</h2>
-<div class="chips" id="chips"></div>
-<div class="bar"><span class="cnt" id="cnt"></span><label>Sort<select id="sort"><option value="">Featured</option><option value="new">Newest first</option></select></label><div class="views" id="views" aria-label="View"></div></div>
+<header class="top"><img src="logo.png" alt="Hot Heels"><div><a class="pill ghost" href="index.html" hreflang="ar" lang="ar">عربي</a><a class="pill ghost" href="#stores">Stores</a><a class="pill" id="msg" href="#">Message us</a></div></header>
+<section class="hero"><div class="ht"><p class="s">December sale</p><h1>Discounts up to</h1><span class="big">70%</span><p>On a selection of evening dresses. Limited pieces and sizes.</p><div class="hb"><button class="pill light" id="sc-open">Quick showcase ▶</button><a class="pill line" href="#all">Choose your dress</a></div><small>Discount while stock lasts</small></div><div class="hp" id="hp"></div></section>
+<div class="tick" aria-hidden="true"><div>Up to 70% off ✦ Limited pieces ✦ Evening dresses ✦ Two stores in Alexandria ✦ Up to 70% off ✦ Limited pieces ✦ Evening dresses ✦ Two stores in Alexandria ✦ Up to 70% off ✦ Limited pieces ✦ Evening dresses ✦ Two stores in Alexandria ✦</div></div>
+<main class="wrap">
+<h2>New arrivals</h2><div class="rail" id="run"></div>
+<h2 id="all">All dresses</h2>
+<div class="tb"><div class="chips" id="chips"></div><div class="bar"><span id="cnt"></span><label>Sort <select id="sort"><option value="">Featured</option><option value="new">Newest first</option></select></label><div class="views" id="views" aria-label="View"></div></div></div>
 <div class="grid" id="grid"></div>
 <button class="pill ghost more" id="more"></button>
-<h2 id="stores">Our Alexandria Branches</h2>
+<h2 id="stores">Our stores in Alexandria</h2>
 <div class="stores">
-<div class="st"><h3>San Stefano Branch</h3><p>Shop 118 A, San Stefano Mall, Seaside area, next to the new restaurants area</p><a class="tel" href="tel:034690542">034690542</a><div class="acts"><a class="pill" href="tel:034690542">Call the branch</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">View on map</a></div></div>
-<div class="st"><h3>Rushdy Branch</h3><p>22 Syria St., Rushdy</p><a class="tel" href="tel:01118406010">01118406010</a><div class="acts"><a class="pill" href="tel:01118406010">Call the branch</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">View on map</a></div></div>
+<div class="st"><h3>San Stefano branch</h3><p>Shop 118 A, San Stefano Mall, Seaside area, next to the new restaurants area</p><a class="tel" href="tel:034690542">034690542</a><div class="acts"><a class="pill" href="tel:034690542">Call the store</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">View on map</a></div></div>
+<div class="st"><h3>Rushdy branch</h3><p>22 Syria St, Rushdy</p><a class="tel" href="tel:01118406010">01118406010</a><div class="acts"><a class="pill" href="tel:01118406010">Call the store</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">View on map</a></div></div>
 </div>
-<div class="soc"><a class="pill ghost" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">Facebook</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">Instagram</a></div>
 </main>
 <footer><img src="logo.png" alt=""><p>For prices and orders, send us the dress code on Messenger</p>
-<div class="soc"><a class="pill white" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">Facebook</a><a class="pill white" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">Instagram</a></div></footer>
+<div class="soc"><a class="pill light" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">Facebook</a><a class="pill light" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">Instagram</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="Dress details">
-<div class="pgt"><button class="bk" id="bk">← Back to dresses</button></div>
-<div class="pgm"><div class="inf"><h1 id="nm"></h1><div class="btns"><button class="pill white" id="ask">Ask for the price</button><button class="pill out" id="fv" aria-label="Favorite">♡</button></div><div class="feat"><span>All sizes available</span><span>Alterations available</span><span>Hijab-friendly styles</span></div></div><div class="pics" id="pics"></div></div>
+<div class="pgt"><button class="bk" id="bk">Back to dresses</button></div>
+<div class="pgm"><div class="pics" id="pics"></div>
+<div class="inf"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">Ask for the price</button><button class="pill out" id="fv" aria-label="Favorites">♡</button></div>
+<ul class="feat"><li>All sizes available</li><li>Alterations available</li><li>Hijab-friendly versions available</li></ul></div></div>
 <button class="ar p" id="pv" aria-label="Previous">‹</button><button class="ar n" id="nx" aria-label="Next">›</button>
-<div class="rel"><div class="rr" id="rr"></div></div>
+<div class="rel"><h4>You may also like</h4><div class="rr" id="rr"></div></div>
 </div>
+<div class="sc" id="sc" role="dialog" aria-modal="true" aria-label="Quick showcase"><div class="sb"><div><button id="sc-x">Close ✕</button><button id="sc-auto" aria-pressed="false">Autoplay</button></div><span id="sc-n"></span></div><div class="sf" id="sf"></div></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
-// ====== EDIT HERE ======
-const PAGE = "100087484302867"; // Facebook page ID or username
-// isNew: true shows the dress in the big hero photos
-// c = color: k black & brown, g green, b blue, p purple, r red & rose, l light
-// Second photo is found automatically: hh-01.jpg -> hh-001.jpg (or set img2: "name.jpg")
-// Thumbnails: folder t/ next to the photos, same names with .webp (falls back to originals if missing)
+const PAGE = "100087484302867";
+// isNew: يظهر في الهيرو و"New arrivals" | c = اللون: k أسود وبني، g أخضر، b أزرق، p بنفسجي، r أحمر وروز، l فاتح
+// الصورة التانية بتتجاب لوحدها، ولو اسمها مختلف اكتبيها في img2. المصغّرات في فولدر t/ بامتداد .webp
 const DRESSES = [
-  { code: "HH-01", name: "Olive satin dress with silver embroidery", c: "g", img: "hh-01.jpg" },
+  { code: "HH-01", name: "Olive satin dress, silver embroidery", c: "g", img: "hh-01.jpg" },
   { code: "HH-02", isNew: true, name: "Burgundy embroidered dress with train", c: "r", img: "hh-02.jpg" },
-  { code: "HH-03", name: "Petrol green embroidered chiffon dress", c: "g", img: "hh-03.jpg" },
-  { code: "HH-04", isNew: true, name: "Navy dress with gold embroidery and train", c: "b", img: "hh-04.jpg" },
+  { code: "HH-03", name: "Petrol-green embroidered chiffon dress", c: "g", img: "hh-03.jpg" },
+  { code: "HH-04", isNew: true, name: "Navy dress, gold embroidery and train", c: "b", img: "hh-04.jpg" },
   { code: "HH-05", name: "Black embroidered dress", c: "k", img: "hh-05.jpg" },
   { code: "HH-06", name: "Grey embroidered satin dress", c: "l", img: "hh-06.jpg" },
   { code: "HH-07", name: "Navy embroidered chiffon dress", c: "b", img: "hh-07.jpg" },
   { code: "HH-08", name: "Mauve embroidered chiffon dress", c: "p", img: "hh-08.jpg" },
-  { code: "HH-09", isNew: true, name: "Emerald green one-shoulder dress", c: "g", img: "hh-09.jpg" },
+  { code: "HH-09", isNew: true, name: "Emerald one-shoulder dress", c: "g", img: "hh-09.jpg" },
   { code: "HH-10", isNew: true, name: "Fuchsia halter pleated dress", c: "r", img: "hh-10.jpg" },
-  { code: "HH-11", name: "Baby blue chiffon dress with sleeves", c: "b", img: "hh-11.jpg" },
+  { code: "HH-11", name: "Baby-blue chiffon dress with sleeves", c: "b", img: "hh-11.jpg" },
   { code: "HH-12", isNew: true, name: "Light olive embroidered dress with sleeves", c: "g", img: "hh-12.jpg" },
   { code: "HH-13", name: "Dark green embroidered chiffon dress", c: "g", img: "hh-13.jpg" },
   { code: "HH-14", isNew: true, name: "Off-white lace dress with sleeves", c: "l", img: "hh-14.jpg" },
   { code: "HH-15", name: "Fully embroidered brown dress", c: "k", img: "hh-15.jpg" },
   { code: "HH-16", name: "Black dress with gold embroidery", c: "k", img: "hh-16.jpg" },
   { code: "HH-17", name: "Brown satin dress", c: "k", img: "hh-17.jpg" },
-  { code: "HH-18", name: "Dark purple embroidered dress", c: "p", img: "hh-18.jpg" },
+  { code: "HH-18", name: "Deep purple embroidered dress", c: "p", img: "hh-18.jpg" },
   { code: "HH-19", name: "Light green embroidered dress with sleeves", c: "g", img: "hh-19.jpg" },
   { code: "HH-20", name: "Blue embroidered dress", c: "b", img: "hh-20.jpg" },
   { code: "HH-21", name: "Rose embroidered dress", c: "r", img: "hh-21.jpg" },
   { code: "HH-22", name: "Dark brown embroidered dress", c: "k", img: "hh-22.jpg" },
-  { code: "HH-23", name: "Mauve embroidered ruffle dress", c: "p", img: "hh-23.jpg" },
+  { code: "HH-23", name: "Mauve embroidered dress with ruffles", c: "p", img: "hh-23.jpg" },
   { code: "HH-24", name: "Light pink corset dress", c: "l", img: "hh-24.jpg" },
   { code: "HH-25", name: "Beige satin corset dress", c: "l", img: "hh-25.jpg" }
 ];
-// =======================
 const $ = id => document.getElementById(id), M = `https://m.me/${PAGE}`;
 const pics = d => [d.img, d.img2 || d.img.replace(/hh-(\d+)/i, "hh-0$1")];
 const th = s => "t/" + s.replace(/\.jpe?g$/i, ".webp");
 $("msg").href = M; $("msg").target = "_blank";
 const say = t => { $("toast").textContent = t; $("toast").classList.add("show"); setTimeout(()=>$("toast").classList.remove("show"), 3500); };
 async function ask(d){
-  try { await navigator.clipboard.writeText(`Hi, I'd like to know the price of ${d.name} (code ${d.code})`); say("Dress code copied, paste it in the message"); }
+  try { await navigator.clipboard.writeText(`Hi, I would like to know the price of ${d.name} (code ${d.code})`); say("Dress details copied. Paste them in the message."); }
   catch(e){ say(`Send this code in the message: ${d.code}`); }
   setTimeout(()=>window.open(M, "_blank"), 700);
 }
-// Thumbnail first; falls back to the original; if that fails too, the dress is hidden
-const img = (d, lazy=true, src=d.img, onFail) => {
+const img = (d, lazy=true, src=d.img) => {
   const i = new Image(); i.alt = d.name; i.decoding = "async"; if (lazy) i.loading = "lazy";
   let tried = false;
-  i.onerror = () => { if (!tried) { tried = true; i.src = src; } else if (onFail) onFail(i); else if (src===d.img) gone(d); };
+  i.onerror = () => { if (!tried) { tried = true; i.src = src; } else if (src===d.img) gone(d); };
   i.src = th(src); return i;
 };
 let rt;
 const gone = d => { const i = DRESSES.indexOf(d); if (i < 0) return; DRESSES.splice(i, 1); clearTimeout(rt); rt = setTimeout(start, 150); };
 function start(){
-  $("hero").querySelectorAll("img").forEach(i => i.remove()); $("run").innerHTML = "";
-  DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
-  const four = DRESSES.slice(0, 12);
-  [...four, ...four].forEach(d => { const i = img(d); i.onclick = () => openD(d.code, DRESSES); $("run").appendChild(i); });
+  $("hp").innerHTML = ""; $("run").innerHTML = "";
+  DRESSES.filter(d=>d.isNew).slice(0,2).forEach(d => $("hp").appendChild(img(d,false)));
+  [...DRESSES.filter(d=>d.isNew), ...DRESSES.filter(d=>!d.isNew)].slice(0,10).forEach(d => {
+    const f = document.createElement("figure"); f.onclick = () => openD(d.code, DRESSES);
+    const c = document.createElement("figcaption"); c.textContent = d.name; f.append(img(d), c); $("run").appendChild(f);
+  });
   apply();
 }
 let list = DRESSES, shown = 12, filt = "all", sortNew = false, favs = [], dirty = false;
 try { favs = JSON.parse(localStorage.getItem("hh-favs")) || []; } catch(e){}
-const saveFavs = () => { try { localStorage.setItem("hh-favs", JSON.stringify(favs)); } catch(e){} };
-const toggleFav = c => { favs = favs.includes(c) ? favs.filter(x=>x!==c) : [...favs, c]; saveFavs(); dirty = true; };
+const toggleFav = c => { favs = favs.includes(c) ? favs.filter(x=>x!==c) : [...favs, c]; try { localStorage.setItem("hh-favs", JSON.stringify(favs)); } catch(e){} dirty = true; };
 function apply(){
   list = filt==="all" ? DRESSES : filt==="fav" ? DRESSES.filter(d=>favs.includes(d.code)) : DRESSES.filter(d=>d.c===filt);
   if (sortNew) list = [...list].sort((x,y)=>(y.isNew?1:0)-(x.isNew?1:0));
   draw();
 }
 function draw(){
-  $("grid").innerHTML = "";
-  $("cnt").textContent = `${list.length} ${list.length===1 ? "dress" : "dresses"}`;
-  if (!list.length) $("grid").innerHTML = `<p class="empty">${filt==="fav" ? "Tap the ♡ on any dress and it will show up here" : "No dresses in this color right now"}</p>`;
+  $("grid").innerHTML = ""; $("cnt").textContent = `${list.length} dresses`;
+  if (!list.length) $("grid").innerHTML = `<p class="empty">${filt==="fav" ? "Tap ♡ on any dress to save it here" : "No dresses in this color right now"}</p>`;
   list.slice(0, shown).forEach(d => {
     const a = document.createElement("article"); a.className = "card";
     const ph = document.createElement("div"); ph.className = "ph";
-    const dots = document.createElement("span"); dots.className = "dots"; dots.innerHTML = "<b></b><b></b>";
-    // Second photo loads only on hover/touch
     const b2 = new Image(); b2.className = "b"; b2.alt = ""; b2.decoding = "async";
     let tried = false, started = false;
-    b2.onerror = () => { if (!tried) { tried = true; b2.src = pics(d)[1]; } else { b2.remove(); dots.remove(); } };
+    b2.onerror = () => { if (!tried) { tried = true; b2.src = pics(d)[1]; } else b2.remove(); };
     const load2 = () => { if (started) return; started = true; b2.src = th(pics(d)[1]); };
     ph.addEventListener("mouseenter", load2, {once:true});
     ph.addEventListener("touchstart", load2, {once:true, passive:true});
-    ph.append(img(d), b2, dots);
+    ph.append(img(d), b2);
     if (d.isNew) { const n = document.createElement("span"); n.className = "badge"; n.textContent = "New"; ph.appendChild(n); }
     const f = document.createElement("button"); f.className = "fav"; f.setAttribute("aria-label", "Add to favorites");
     const paint = () => { const on = favs.includes(d.code); f.textContent = on ? "♥" : "♡"; f.setAttribute("aria-pressed", on); };
@@ -223,14 +239,16 @@ function draw(){
     ph.addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
     ph.addEventListener("touchend", e => { if (tx!==null && Math.abs(e.changedTouches[0].clientX - tx) > 30) { load2(); ph.classList.toggle("alt"); } tx = null; });
     ph.onclick = () => openD(d.code, list);
-    a.append(ph); $("grid").appendChild(a);
+    const h = document.createElement("h3"); h.textContent = d.name;
+    const s = document.createElement("small"); s.textContent = d.code;
+    a.append(ph, h, s); $("grid").appendChild(a);
   });
   const left = list.length - shown;
   $("more").hidden = left <= 0; $("more").textContent = `Show more (${left})`;
 }
 $("more").onclick = () => { shown += 12; draw(); };
 $("sort").onchange = e => { sortNew = e.target.value==="new"; apply(); };
-const CH = [["all","All"],["k","Black & Brown","#3a2a22"],["g","Green","#2f6b4f"],["b","Blue","#24406e"],["p","Purple","#7d5a8c"],["r","Red & Rose","#9e1f3f"],["l","Light","#e8dccb"],["fav","Favorites ♡"]];
+const CH = [["all","All"],["k","Black & brown","#3a2a22"],["g","Green","#2f6b4f"],["b","Blue","#24406e"],["p","Purple","#7d5a8c"],["r","Red & rose","#a3213f"],["l","Light","#e8dccb"],["fav","Favorites ♡"]];
 CH.forEach(([k,t,c]) => {
   const b = document.createElement("button"); b.textContent = t; b.setAttribute("aria-pressed", k==="all");
   if (c) { const i = document.createElement("i"); i.style.background = c; b.prepend(i); }
@@ -243,13 +261,12 @@ V.forEach(n => {
   b.onclick = () => { $("grid").style.setProperty("--cols", n); [...$("views").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); };
   $("views").appendChild(b); if (n===def) b.click();
 });
-// ====== Dress page ======
 let seq = DRESSES, cur = null, pushed = false;
 function openD(code, src){ seq = src; pushed = true; location.hash = "d-" + code; }
 function showD(d){
   cur = d; $("pg").scrollTop = 0; $("pics").innerHTML = ""; $("pics").scrollLeft = 0;
   pics(d).forEach((src,i) => { const t = new Image(); t.src = src; t.alt = `${d.name} - photo ${i+1}`; t.decoding = "async"; if (i) t.onerror = () => t.remove(); $("pics").appendChild(t); });
-  $("nm").textContent = d.name;
+  $("nm").textContent = d.name; $("cd").textContent = d.code;
   const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥" : "♡"; $("fv").setAttribute("aria-pressed", on); };
   $("fv").onclick = () => { toggleFav(d.code); paint(); }; paint();
   $("ask").onclick = () => ask(d);
@@ -265,7 +282,34 @@ const go = s => { const i = seq.indexOf(cur), n = seq[((i<0?0:i) + s + seq.lengt
 $("pv").onclick = () => go(-1); $("nx").onclick = () => go(1);
 $("bk").onclick = () => { if (pushed) { pushed = false; history.back(); } else location.hash = "all"; };
 addEventListener("hashchange", route);
-document.addEventListener("keydown", e => { if (!$("pg").classList.contains("on")) return; if (e.key==="Escape") $("bk").click(); if (e.key==="ArrowRight") go(1); if (e.key==="ArrowLeft") go(-1); });
+document.addEventListener("keydown", e => { if (!$("pg").classList.contains("on")) return; if (e.key==="Escape") $("bk").click(); if (e.key==="ArrowLeft") go(-1); if (e.key==="ArrowRight") go(1); });
+
+const sc=$("sc"),sf=$("sf");let order=[],io,altT,autoT,curI=0;
+function activate(s){
+  curI=+s.dataset.i;$("sc-n").textContent=`${curI+1} / ${order.length}`;clearInterval(altT);
+  const d=order[curI],box=s.querySelector(".im");
+  if(box.children.length<2){const b=new Image();b.alt="";b.onload=()=>box.appendChild(b);b.src=pics(d)[1];}
+  altT=setInterval(()=>{const m=box.querySelectorAll("img");if(m.length<2)return;m[0].classList.toggle("on");m[1].classList.toggle("on");},1800);
+}
+function buildShow(){
+  sf.innerHTML="";order=[...DRESSES.filter(d=>d.isNew),...DRESSES.filter(d=>!d.isNew)];io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&activate(e.target)),{root:sf,threshold:.6});
+  order.forEach((d,i)=>{
+    const s=document.createElement("section");s.className="sl";s.dataset.i=i;
+    const box=document.createElement("div");box.className="im";
+    const a=new Image();a.alt=d.name;a.className="on";a.loading=i<2?"eager":"lazy";a.onerror=()=>{a.onerror=null;a.src=th(d.img);};a.src=d.img;box.appendChild(a);
+    const cap=document.createElement("div");cap.className="cap";
+    cap.innerHTML=`<h2></h2><p></p><div class="btns"><button class="pill light">Ask for the price</button><button class="pill line">Details</button></div>`;
+    cap.querySelector("h2").textContent=d.name;cap.querySelector("p").textContent=d.code;
+    const [b1,b2]=cap.querySelectorAll("button");b1.onclick=()=>ask(d);b2.onclick=()=>{closeShow();openD(d.code,DRESSES);};
+    s.append(box,cap);sf.appendChild(s);io.observe(s);
+  });
+}
+function openShow(){buildShow();sc.classList.add("on");document.body.style.overflow="hidden";sf.scrollTop=0;}
+function closeShow(){sc.classList.remove("on");clearInterval(altT);clearInterval(autoT);autoT=null;$("sc-auto").setAttribute("aria-pressed","false");$("sc-auto").textContent="Autoplay";if(!$("pg").classList.contains("on"))document.body.style.overflow="";}
+$("sc-open").onclick=openShow;$("sc-x").onclick=closeShow;
+$("sc-auto").onclick=()=>{const on=!autoT;if(on){autoT=setInterval(()=>{sf.children[(curI+1)%order.length].scrollIntoView({behavior:"smooth"});},4500);}else{clearInterval(autoT);autoT=null;}$("sc-auto").setAttribute("aria-pressed",on);$("sc-auto").textContent=on?"Stop":"Autoplay";};
+document.addEventListener("keydown",e=>{if(!sc.classList.contains("on"))return;if(e.key==="Escape")closeShow();if(e.key==="ArrowDown")sf.children[Math.min(curI+1,order.length-1)].scrollIntoView({behavior:"smooth"});if(e.key==="ArrowUp")sf.children[Math.max(curI-1,0)].scrollIntoView({behavior:"smooth"});});
 start(); route();
 </script>
 </body>
