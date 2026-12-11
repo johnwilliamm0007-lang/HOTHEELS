@@ -177,8 +177,11 @@ async function ask(d){
   setTimeout(()=>window.open(M, "_blank"), 700);
 }
 const img = (d, lazy=true, src=d.img) => { const i = new Image(); i.src = src; i.alt = d.name; if (lazy) i.loading = "lazy"; return i; };
-DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
-[...DRESSES, ...DRESSES].forEach(d => { const i = img(d); i.onclick = () => openD(d.code, DRESSES); $("run").appendChild(i); });
+function start(){
+  DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
+  [...DRESSES, ...DRESSES].forEach(d => { const i = img(d); i.onclick = () => openD(d.code, DRESSES); $("run").appendChild(i); });
+  apply(); route();
+}
 let list = DRESSES, shown = 12, filt = "all", sortNew = false, favs = [];
 try { favs = JSON.parse(localStorage.getItem("hh-favs")) || []; } catch(e){}
 const saveFavs = () => { try { localStorage.setItem("hh-favs", JSON.stringify(favs)); } catch(e){} };
@@ -228,7 +231,6 @@ V.forEach(n => {
   b.onclick = () => { $("grid").style.setProperty("--cols", n); [...$("views").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); };
   $("views").appendChild(b); if (n===def) b.click();
 });
-apply();
 // ====== صفحة الفستان ======
 let seq = DRESSES, cur = null, pushed = false;
 function openD(code, src){ seq = src; pushed = true; location.hash = "d-" + code; }
@@ -252,7 +254,12 @@ $("pv").onclick = () => go(-1); $("nx").onclick = () => go(1);
 $("bk").onclick = () => { if (pushed) { pushed = false; history.back(); } else location.hash = "all"; };
 addEventListener("hashchange", route);
 document.addEventListener("keydown", e => { if (!$("pg").classList.contains("on")) return; if (e.key==="Escape") $("bk").click(); if (e.key==="ArrowLeft") go(1); if (e.key==="ArrowRight") go(-1); });
-route();
+// الفساتين اللي صورتها مش موجودة بتختفي لوحدها
+const exists = d => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = d.img; });
+Promise.all(DRESSES.map(exists)).then(ok => {
+  for (let i = DRESSES.length - 1; i >= 0; i--) if (!ok[i]) DRESSES.splice(i, 1);
+  start();
+});
 </script>
 </body>
 </html>
