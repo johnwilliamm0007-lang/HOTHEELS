@@ -176,11 +176,14 @@ async function ask(d){
   catch(e){ say(`ابعتي الكود ده في الرسالة: ${d.code}`); }
   setTimeout(()=>window.open(M, "_blank"), 700);
 }
-const img = (d, lazy=true, src=d.img) => { const i = new Image(); i.src = src; i.alt = d.name; if (lazy) i.loading = "lazy"; return i; };
+const img = (d, lazy=true, src=d.img) => { const i = new Image(); i.alt = d.name; i.decoding = "async"; if (lazy) i.loading = "lazy"; if (src===d.img) i.onerror = () => gone(d); i.src = src; return i; };
+let rt;
+const gone = d => { const i = DRESSES.indexOf(d); if (i < 0) return; DRESSES.splice(i, 1); clearTimeout(rt); rt = setTimeout(start, 150); };
 function start(){
+  $("hero").querySelectorAll("img").forEach(i => i.remove()); $("run").innerHTML = "";
   DRESSES.filter(d=>d.isNew).slice(0,3).forEach(d => $("hero").insertBefore(img(d,false), $("hero").querySelector(".txt")));
   [...DRESSES, ...DRESSES].forEach(d => { const i = img(d); i.onclick = () => openD(d.code, DRESSES); $("run").appendChild(i); });
-  apply(); route();
+  apply();
 }
 let list = DRESSES, shown = 12, filt = "all", sortNew = false, favs = [];
 try { favs = JSON.parse(localStorage.getItem("hh-favs")) || []; } catch(e){}
@@ -254,12 +257,9 @@ $("pv").onclick = () => go(-1); $("nx").onclick = () => go(1);
 $("bk").onclick = () => { if (pushed) { pushed = false; history.back(); } else location.hash = "all"; };
 addEventListener("hashchange", route);
 document.addEventListener("keydown", e => { if (!$("pg").classList.contains("on")) return; if (e.key==="Escape") $("bk").click(); if (e.key==="ArrowLeft") go(1); if (e.key==="ArrowRight") go(-1); });
-// الفساتين اللي صورتها مش موجودة بتختفي لوحدها
-const exists = d => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = d.img; });
-Promise.all(DRESSES.map(exists)).then(ok => {
-  for (let i = DRESSES.length - 1; i >= 0; i--) if (!ok[i]) DRESSES.splice(i, 1);
-  start();
-});
+start(); route();
+// الفساتين اللي صورتها مش موجودة بتختفي لوحدها (من غير ما نستنى الصور تتحمل)
+[...DRESSES].forEach(d => fetch(d.img, { method: "HEAD" }).then(r => { if (!r.ok) gone(d); }).catch(() => {}));
 </script>
 </body>
 </html>
