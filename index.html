@@ -233,6 +233,16 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 @media(prefers-reduced-motion:reduce){.hp img{animation:none;transform:scale(1.14)}}
 .hc{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:4rem 1.4rem 1.4rem;border:0;background:linear-gradient(transparent,rgba(0,0,0,.78));color:#fff;font:500 1rem "Tajawal",sans-serif;text-align:start;cursor:pointer}
 .hc small{color:var(--gold);direction:ltr;font-size:.9rem}
+
+.hp{display:flex;justify-content:flex-start;align-items:stretch;background:#050505}
+.hf{position:relative;height:100%;width:min(100%,calc(min(86vh,760px)*.6));overflow:hidden}
+.hp img{animation:none;transform:none;object-position:50% 15%}
+@media(max-width:800px){.hp{justify-content:center}.hf{width:100%}}
+
+.hf{width:min(100%,calc(min(86vh,760px)*.44))}
+.hf::after{content:"";position:absolute;inset:14px;border:1px solid rgba(184,151,90,.75);pointer-events:none}
+.hp img{object-position:50% 12%}
+@media(max-width:800px){.hf{width:76%}}
 </style>
 </head>
 <body>
@@ -320,7 +330,7 @@ function start(){
     const ar = document.documentElement.lang === "ar";
     hc.innerHTML = "<span></span><small></small>"; hc.firstChild.textContent = d.name + (ar ? "  ‹" : "  ›"); hc.lastChild.textContent = d.code;
     hi.onclick = hc.onclick = () => openD(d.code, DRESSES);
-    $("hp").append(hi, hc);
+    const hf = document.createElement("div"); hf.className = "hf"; hf.append(hi, hc); $("hp").appendChild(hf);
   });
   [...DRESSES.filter(d=>d.isNew), ...DRESSES.filter(d=>!d.isNew)].slice(0,10).forEach(d => {
     const f = document.createElement("figure"); f.onclick = () => openD(d.code, DRESSES);
