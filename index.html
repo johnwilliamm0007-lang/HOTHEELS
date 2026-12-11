@@ -72,8 +72,7 @@ h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,4vw,2.8rem);text-align:ce
 .soc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:1.6rem}
 footer{margin-top:5rem;background:var(--ink);color:#fff;text-align:center;padding:3rem 1rem}
 footer img{height:56px;filter:invert(1);margin-bottom:1rem}
-footer p{margin:0 0 1.2rem;opacity:.8}
-footer .soc{margin-top:1.2rem}
+footer .soc{margin-top:.4rem}
 /* صفحة الفستان */
 .pg{position:fixed;inset:0;z-index:50;background:var(--ink);color:#fff;overflow-y:auto;display:none;overscroll-behavior:contain}
 .pg.on{display:block;animation:pgin .45s ease}
@@ -122,11 +121,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #888;outline-offset:2px}
 </div>
 <div class="soc"><a class="pill ghost" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div>
 </main>
-<footer><img src="logo.png" alt=""><p>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</p><a class="pill white" id="msg2" href="#">ابعتيلنا على ماسنجر</a>
-<div class="soc"><a class="pill white" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill white" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
+<footer><img src="logo.png" alt=""><div class="soc"><a class="pill white" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill white" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk">→ رجوع للفساتين</button></div>
-<div class="pgm"><div class="inf"><h1 id="nm"></h1><div class="btns"><button class="pill white" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div><div class="feat"><span>جميع المقاسات متاحة</span><span>متاح إجراء أي تعديلات</span><span>متاح للمحجبات</span></div></div><div class="pics" id="pics"></div></div>
+<div class="pgm"><div class="inf"><h1 id="nm"></h1><div class="btns"><button class="pill white" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div><div class="feat"><span>متاح إجراء أي تعديلات</span><span>متاح للمحجبات</span></div></div><div class="pics" id="pics"></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><div class="rr" id="rr"></div></div>
 </div>
@@ -169,7 +167,7 @@ const DRESSES = [
 const $ = id => document.getElementById(id), M = `https://m.me/${PAGE}`;
 const CN = {k:"أسود وبني",g:"أخضر",b:"أزرق",p:"بنفسجي",r:"أحمر وروز",l:"فاتح"};
 const pics = d => [d.img, d.img2 || d.img.replace(/hh-(\d+)/i, "hh-0$1")];
-$("msg").href = $("msg2").href = M; $("msg").target = $("msg2").target = "_blank";
+$("msg").href = M; $("msg").target = "_blank";
 const say = t => { $("toast").textContent = t; $("toast").classList.add("show"); setTimeout(()=>$("toast").classList.remove("show"), 3500); };
 async function ask(d){
   try { await navigator.clipboard.writeText(`عايزة أعرف سعر ${d.name} (كود ${d.code})`); say("اتنسخ كود الفستان، الصقيه في الرسالة"); }
