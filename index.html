@@ -140,6 +140,58 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
  .thumbs{flex-direction:row;justify-content:center;padding:10px}.thumbs img{width:56px}
  .side{padding:.6rem 1rem 1rem;border:0}
 }
+
+.trk{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.trk::-webkit-scrollbar{display:none}
+.stage .trk img{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.stage.zoom img{transform:none}.stage.zoom .trk{overflow:hidden}.stage.zoom .trk img.cur{transform:scale(2.3)}
+.hint{bottom:auto;top:12px}
+.dots2{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);display:flex;gap:7px;pointer-events:none}
+.dots2 b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}.dots2 b.on{background:var(--gold)}
+.nxp{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:3;font:500 .95rem "Tajawal",sans-serif;color:#000;background:var(--gold);border:0;border-radius:999px;padding:.5rem 1.4rem;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.5)}
+.stage.zoom .nxp,.stage.zoom .dots2{opacity:0;pointer-events:none}
+.thumbs img{width:100%}
+
+.fr{position:relative;overflow:hidden;background:#0b0b0b;cursor:zoom-in}
+.fr img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s ease}
+.fr.zoom{cursor:zoom-out}.fr.zoom img{transform:scale(2.3)}
+.trk:has(.fr.zoom){overflow:hidden}
+.stage .trk .fr{flex:none;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.stage .trk .fr img{scroll-snap-align:none}
+@media(min-width:861px){
+ .vw{grid-template-columns:minmax(0,1fr) 360px;height:auto;align-items:start;max-width:1500px;margin:0 auto}
+ .stage{grid-column:1;overflow:visible;background:none;cursor:default}
+ .trk{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:auto;overflow:visible;padding:12px}
+ .trk:has(.fr:only-child){grid-template-columns:minmax(0,560px);justify-content:center}
+ .stage .trk .fr{width:auto;height:auto;aspect-ratio:3/5}
+ .thumbs,.dots2,.nxp,.hint{display:none}
+ .side{grid-column:2;position:sticky;top:64px;align-self:start;max-height:calc(100dvh - 72px)}
+}
+
+/* صفحة الفستان بخلفية بيضا زي الموقع المرجعي */
+.pg{background:#fff;color:var(--ink)}
+.pgt{background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.pg .bk{color:var(--ink);border-color:#bbb}
+.pg .side{border:0}
+.pg .side h1{font:500 1.35rem/1.45 "Tajawal",sans-serif;margin:.1rem 0 1.4rem}
+.pg .side .cd{color:var(--mute);margin-bottom:.2rem}
+.pg .pill.light{background:var(--ink);color:#fff;border-color:var(--ink);border-radius:2px;padding:.85rem 1rem;font-size:1rem}
+.pg .pill.out{background:transparent;color:var(--ink);border-color:#bbb;border-radius:2px;width:52px}
+.pg .pill.out[aria-pressed="true"]{color:var(--rose);border-color:var(--rose)}
+.pg .feat{border-top:1px solid var(--line);margin-top:1.8rem}.pg .feat li{border-bottom:1px solid var(--line);padding:.8rem 0}
+.pg .ar{background:rgba(255,255,255,.9);color:var(--ink);border-color:#bbb}
+.pg .fr{background:#f1f0ee}
+.pg .hint{background:rgba(255,255,255,.9);color:var(--ink);border-color:#ccc}
+.pg .dots2 b{background:rgba(0,0,0,.25)}.pg .dots2 b.on{background:var(--ink)}
+.pg .nxp{background:var(--ink);color:#fff}
+.pg .thumbs img.on{border-color:var(--ink)}
+.pg .rel{border-top:1px solid var(--line)}
+@media(min-width:861px){
+ .vw{grid-template-columns:min(46vw,820px) minmax(320px,440px);justify-content:center;column-gap:4.5rem;max-width:none;align-items:start}
+ .trk,.trk:has(.fr:only-child){grid-template-columns:1fr;gap:2px;padding:0;justify-content:stretch}
+ .pg .fr img{object-fit:cover}
+ .side{top:72px;padding-top:3rem}
+}
 </style>
 </head>
 <body>
@@ -162,7 +214,7 @@ footer img{height:54px;filter:invert(1);margin-bottom:1rem}footer p{margin:0;opa
 <div class="soc"><a class="pill light" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill light" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk">رجوع للفساتين</button></div>
-<div class="vw"><div class="stage" id="stage"><img id="big" alt=""><span class="hint">اضغطي على الصورة للتكبير</span></div><div class="thumbs" id="thumbs"></div>
+<div class="vw"><div class="stage" id="stage"><div class="trk" id="trk"></div><span class="hint">اضغطي على الصورة للتكبير</span><div class="dots2" id="dots2"></div><button class="nxp" id="nxp"></button></div><div class="thumbs" id="thumbs"></div>
 <div class="side"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
 <ul class="feat"><li>جميع المقاسات متاحة</li><li>متاح إجراء أي تعديلات</li><li>متاح للمحجبات</li></ul></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
@@ -284,11 +336,22 @@ let seq = DRESSES, cur = null, pushed = false;
 function openD(code, src){ seq = src; pushed = true; location.hash = "d-" + code; }
 function showD(d){
   cur = d; $("pg").scrollTop = 0; $("stage").classList.remove("zoom"); $("thumbs").innerHTML = "";
-  const ps = pics(d); let pi = 0;
-  const set = i => { pi = i; $("big").src = ps[i]; $("big").alt = d.name; [...$("thumbs").children].forEach((x,k)=>x.classList.toggle("on", k===i)); };
-  ps.forEach((src,i) => { const t = new Image(); t.alt = ""; t.onerror = () => { if (!t.f) { t.f = 1; t.src = src; } else t.remove(); }; t.src = th(src); t.onclick = () => set(i); $("thumbs").appendChild(t); });
-  set(0); new Image().src = ps[1];
-  window.__swap = () => { const n = $("thumbs").children.length; if (n > 1) set((pi + 1) % n); };
+  const ps = pics(d), trk = $("trk"), T = ["الصورة التانية ›","‹ الصورة الأولى",""]; trk.innerHTML = ""; $("dots2").innerHTML = ""; $("thumbs").innerHTML = "";
+  let frs = [], ths = [], dts = [], ci = 0;
+  const lab = () => { const n = frs.length; $("nxp").hidden = n < 2; $("dots2").hidden = n < 2; $("nxp").textContent = ci === 0 ? T[0] : T[1]; };
+  window.__go = i => frs[i] && frs[i].scrollIntoView({behavior:"smooth", inline:"center", block:"nearest"});
+  ps.forEach((src,i) => {
+    const im = new Image(); im.alt = `${d.name} - ${i+1}`; im.decoding = "async";
+    const fr = document.createElement("div"); fr.className = "fr"; fr.appendChild(im);
+    const dt = document.createElement("b");
+    if (i) im.onerror = () => { const k = frs.indexOf(fr); if (k < 0) return; [fr,dt].forEach(x=>x.remove()); frs.splice(k,1); dts.splice(k,1); lab(); };
+    im.src = src; trk.appendChild(fr); $("dots2").appendChild(dt); frs.push(fr); dts.push(dt);
+  });
+  if (window.__io) window.__io.disconnect();
+  window.__io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; ci = frs.indexOf(e.target); dts.forEach((x,k)=>x.classList.toggle("on",k===ci)); lab(); }), {root:trk, threshold:.6});
+  frs.forEach(x => window.__io.observe(x));
+  dts[0].classList.add("on"); lab();
+  window.__next = () => window.__go(frs.length > 1 ? (ci + 1) % frs.length : 0);
   $("nm").textContent = d.name; $("cd").textContent = d.code;
   const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥" : "♡"; $("fv").setAttribute("aria-pressed", on); };
   $("fv").onclick = () => { toggleFav(d.code); paint(); }; paint();
@@ -334,13 +397,12 @@ $("sc-open").onclick=openShow;$("sc-x").onclick=closeShow;
 $("sc-auto").onclick=()=>{const on=!autoT;if(on){autoT=setInterval(()=>{sf.children[(curI+1)%order.length].scrollIntoView({behavior:"smooth"});},4500);}else{clearInterval(autoT);autoT=null;}$("sc-auto").setAttribute("aria-pressed",on);$("sc-auto").textContent=on?"إيقاف":"تشغيل تلقائي";};
 document.addEventListener("keydown",e=>{if(!sc.classList.contains("on"))return;if(e.key==="Escape")closeShow();if(e.key==="ArrowDown")sf.children[Math.min(curI+1,order.length-1)].scrollIntoView({behavior:"smooth"});if(e.key==="ArrowUp")sf.children[Math.max(curI-1,0)].scrollIntoView({behavior:"smooth"});});
 
-(()=>{ const st=$("stage"); let x0=null;
-  const org=(cx,cy)=>{ const r=st.getBoundingClientRect(); $("big").style.transformOrigin=`${(cx-r.left)/r.width*100}% ${(cy-r.top)/r.height*100}%`; };
-  st.addEventListener("click",e=>{ org(e.clientX,e.clientY); st.classList.toggle("zoom"); });
-  st.addEventListener("mousemove",e=>{ if(st.classList.contains("zoom")) org(e.clientX,e.clientY); });
-  st.addEventListener("touchstart",e=>{ x0=e.touches[0].clientX; },{passive:true});
-  st.addEventListener("touchmove",e=>{ if(st.classList.contains("zoom")) org(e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
-  st.addEventListener("touchend",e=>{ if(x0!==null && !st.classList.contains("zoom") && Math.abs(e.changedTouches[0].clientX-x0)>50){ window.__swap&&window.__swap(); e.preventDefault(); } x0=null; });
+(()=>{ const st=$("stage");
+  const org=(fr,cx,cy)=>{ const r=fr.getBoundingClientRect(); fr.firstChild.style.transformOrigin=`${(cx-r.left)/r.width*100}% ${(cy-r.top)/r.height*100}%`; };
+  st.addEventListener("click",e=>{ const fr=e.target.closest(".fr"); if(!fr)return; st.querySelectorAll(".fr.zoom").forEach(x=>x!==fr&&x.classList.remove("zoom")); org(fr,e.clientX,e.clientY); fr.classList.toggle("zoom"); });
+  st.addEventListener("mousemove",e=>{ const fr=e.target.closest(".fr.zoom"); if(fr) org(fr,e.clientX,e.clientY); });
+  st.addEventListener("touchmove",e=>{ const fr=e.target.closest(".fr.zoom"); if(fr) org(fr,e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
+  $("nxp").onclick=e=>{ e.stopPropagation(); window.__next&&window.__next(); };
 })();
 start(); route();
 </script>
