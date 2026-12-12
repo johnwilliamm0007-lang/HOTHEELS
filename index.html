@@ -311,6 +311,13 @@ html[dir=ltr] .hero .ht::after{right:auto;left:7%}
 .pg .ct p{margin:.15rem 0 .35rem;color:var(--mute);font-size:.92rem;line-height:1.55}
 .pg .ct a{display:inline-block;direction:ltr;font:700 1.15rem "Tajawal",sans-serif;text-decoration:none;color:var(--ink);letter-spacing:.03em}
 .pg .ct a:hover{color:var(--gold)}
+.pg .ct .ln{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.pg .ct a.mp{direction:rtl;font:500 .9rem "Tajawal",sans-serif;letter-spacing:0;text-decoration:underline;color:var(--mute)}
+/* زرار الرجوع: واضح وأسود */
+.pg .bk{display:inline-flex;align-items:center;gap:.5rem;background:var(--ink);color:#fff;border:1px solid var(--ink);font:700 1rem "Tajawal",sans-serif;padding:.6rem 1.5rem;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:background .2s,border-color .2s}
+.pg .bk span{font-size:1.2rem;line-height:1}
+.pg .bk:hover{background:var(--gold);border-color:var(--gold);color:#000}
+.pg .pgt{padding-top:calc(.7rem + env(safe-area-inset-top,0px));padding-bottom:.7rem}
 </style>
 </head>
 <body>
@@ -325,17 +332,17 @@ html[dir=ltr] .hero .ht::after{right:auto;left:7%}
 <button class="pill ghost more" id="more"></button>
 <h2 id="stores">فروعنا في الإسكندرية</h2>
 <div class="stores">
-<div class="st"><h3>فرع سان ستيفانو</h3><p>محل 118 A، مول سان ستيفانو، منطقة Seaside، بجوار منطقة المطاعم الجديدة</p><a class="tel" href="tel:034690542">034690542</a><div class="acts"><a class="pill" href="tel:034690542">اتصلي بالفرع</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">الموقع على الخريطة</a></div></div>
-<div class="st"><h3>فرع رشدي</h3><p>22 شارع سوريا، رشدي</p><a class="tel" href="tel:01118406010">01118406010</a><div class="acts"><a class="pill" href="tel:01118406010">اتصلي بالفرع</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">الموقع على الخريطة</a></div></div>
+<div class="st"><h3>فرع سان ستيفانو</h3><p>محل 118 A، سان ستيفانو جراند بلازا، طريق الجيش، سان ستيفانو، الإسكندرية<br>بجوار منطقة المطاعم الجديدة (Seaside)</p><a class="tel" href="tel:034690542">034690542</a><div class="acts"><a class="pill" href="tel:034690542">اتصلي بالفرع</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">الموقع على الخريطة</a></div></div>
+<div class="st"><h3>فرع رشدي</h3><p>22 شارع سوريا، رشدي، الإسكندرية</p><a class="tel" href="tel:01118406010">01118406010</a><div class="acts"><a class="pill" href="tel:01118406010">اتصلي بالفرع</a><a class="pill ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">الموقع على الخريطة</a></div></div>
 </div>
 </main>
 <footer><img src="logo.png" alt=""><p>للسعر والطلب ابعتيلنا كود الفستان على ماسنجر</p>
 <div class="soc"><a class="pill light" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill light" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
-<div class="pgt"><button class="bk" id="bk">رجوع للفساتين</button></div>
+<div class="pgt"><button class="bk" id="bk"><span aria-hidden="true">→</span> رجوع للفساتين</button></div>
 <div class="vw"><div class="stage" id="stage"><div class="trk" id="trk"></div><span class="hint">اضغطي على الصورة للتكبير</span><div class="dots2" id="dots2"></div><button class="nxp" id="nxp"></button></div><div class="thumbs" id="thumbs"></div>
 <div class="side"><div class="sk"><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">تواصلي معانا للتفاصيل</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
-<div class="ct"><div class="br"><b>فرع سان ستيفانو</b><p>محل 118 A، مول سان ستيفانو، منطقة Seaside، بجوار منطقة المطاعم الجديدة</p><a href="tel:034690542">034690542</a></div><div class="br"><b>فرع رشدي</b><p>22 شارع سوريا، رشدي</p><a href="tel:01118406010">01118406010</a></div></div>
+<div class="ct"><div class="br"><b>فرع سان ستيفانو</b><p>محل 118 A، سان ستيفانو جراند بلازا، طريق الجيش، سان ستيفانو، الإسكندرية<br>بجوار منطقة المطاعم الجديدة (Seaside)</p><div class="ln"><a href="tel:034690542">034690542</a><a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">الموقع على الخريطة</a></div></div><div class="br"><b>فرع رشدي</b><p>22 شارع سوريا، رشدي، الإسكندرية</p><div class="ln"><a href="tel:01118406010">01118406010</a><a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">الموقع على الخريطة</a></div></div></div>
 <div class="alt"><span aria-hidden="true">✂</span><b>متاح إجراء أي تعديلات</b></div></div></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><h4>فساتين ممكن تعجبك</h4><div class="rr" id="rr"></div></div>
