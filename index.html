@@ -321,6 +321,10 @@ html[dir=ltr] .hero .ht::after{right:auto;left:7%}
 /* عناوين الفروع: أوضح وأغمق وكل معلومة في سطر */
 .st p,.pg .ct p{color:#262626;font-size:1rem;line-height:1.8}
 .st p.ad span,.pg .ct p.ad span{display:block}
+/* هيرو: سلايدر بتلاشي من غير فجوة */
+.hero .hp img.hs{opacity:0;transition:opacity 0s linear 1s}
+.hero .hp img.hs.on{opacity:1;z-index:1;transition:opacity 1s ease}
+.hero .hp .hc{z-index:2}
 </style>
 </head>
 <body>
@@ -406,23 +410,34 @@ const tone = im => { try { const c = document.createElement("canvas"); c.width =
 function start(){
   clearInterval(window.__ht);
   $("hp").innerHTML = ""; $("run").innerHTML = "";
-  DRESSES.filter(d=>d.isNew).slice(0,1).forEach(d => {
-    const hi = new Image(); hi.alt = d.name; hi.decoding = "async"; hi.onerror = () => { if (!hi.f) { hi.f = 1; hi.src = th(d.img); } }; hi.onload = () => tone(hi); hi.src = d.img;
-    const hc = document.createElement("button"); hc.className = "hc";
-    const ar = document.documentElement.lang === "ar";
-    hc.innerHTML = "<span></span><small></small>"; hc.firstChild.textContent = d.name + (ar ? "  ‹" : "  ›"); hc.lastChild.textContent = d.code;
-    hi.onclick = hc.onclick = () => openD(d.code, DRESSES);
-    const h2 = new Image(); h2.className = "h2"; h2.alt = ""; h2.decoding = "async";
-    let t2 = false;
-    h2.onerror = () => { if (!t2) { t2 = true; h2.src = th(pics(d)[1]); } else h2.remove(); };
-    h2.onload = () => {
-      clearInterval(window.__ht);
-      window.__ht = setInterval(() => { h2.classList.toggle("on"); tone(h2.classList.contains("on") ? h2 : hi); }, 4500);
-    };
-    h2.onclick = () => openD(d.code, DRESSES);
-    h2.src = pics(d)[1];
-    const hf = document.createElement("div"); hf.className = "hf"; hf.append(hi, h2, hc); $("hp").appendChild(hf);
-  });
+  // فساتين الهيرو (غيّري الأكواد دي براحتك). كل فستان بصورتيه بيتبدلوا بالتلاشي
+  const HERO = ["HH-02", "HH-04", "HH-10"];
+  let hs = HERO.map(c => DRESSES.find(x => x.code === c)).filter(Boolean);
+  if (!hs.length) hs = DRESSES.filter(d => d.isNew).slice(0, 1);
+  if (hs.length) {
+    const hf = document.createElement("div"); hf.className = "hf";
+    const hc = document.createElement("button"); hc.className = "hc"; hc.innerHTML = "<span></span><small></small>";
+    const arw = document.documentElement.lang === "ar" ? "  ‹" : "  ›";
+    const frs = []; let at = 0;
+    const show = i => { at = i; frs.forEach((f, k) => f.im.classList.toggle("on", k === i)); hc.firstChild.textContent = frs[i].d.name + arw; hc.lastChild.textContent = frs[i].d.code; tone(frs[i].im); };
+    hc.onclick = () => openD(frs[at].d.code, DRESSES);
+    hs.forEach(d => pics(d).forEach((src, n) => {
+      const im = new Image(); im.className = "hs"; im.alt = n ? "" : d.name; im.decoding = "async";
+      const f = { d, im }; let tried = false;
+      im.onerror = () => {
+        if (!tried) { tried = true; im.src = th(src); return; }
+        const k = frs.indexOf(f); if (k < 0) return;
+        frs.splice(k, 1); im.remove(); if (!frs.length) return;
+        if (k < at) at--; else if (k === at) show(at % frs.length);
+      };
+      im.onload = () => { if (frs[at] === f) tone(im); };
+      im.onclick = () => openD(d.code, DRESSES);
+      im.src = src; frs.push(f); hf.appendChild(im);
+    }));
+    hf.appendChild(hc); $("hp").appendChild(hf);
+    show(0);
+    if (frs.length > 1) window.__ht = setInterval(() => { if (frs.length > 1) show((at + 1) % frs.length); }, 4500);
+  }
   [...DRESSES.filter(d=>d.isNew), ...DRESSES.filter(d=>!d.isNew)].slice(0,10).forEach(d => {
     const f = document.createElement("figure"); f.onclick = () => openD(d.code, DRESSES);
     const c = document.createElement("figcaption"); c.textContent = d.name; f.append(img(d), c); $("run").appendChild(f);
