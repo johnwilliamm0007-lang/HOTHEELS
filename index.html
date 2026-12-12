@@ -280,11 +280,22 @@ html[dir=ltr] .hero .hp .hc{inset:auto 0 0 auto}
  html[dir=ltr] .hero .hp .hc{inset:auto auto 0 0}
 }
 
-/* هيرو: نزول الصورة + تبديل ناعم للصورة التانية */
-.hero .hp{background:#bdbcc6} /* لون خلفية الصورة، عشان النزول ما يظهرش حافة */
-.hero .hp img{object-position:50% 0;transform:translateY(5%);transition:opacity 1.4s ease}
+/* هيرو: نزول الصورة بدون حافة + تبديل ناعم للصورة التانية */
+.hero .hp{background-color:#bdbcc6;transition:background-color 1.4s ease}
+.hero .hp img{object-position:50% 0;transform:translateY(5%);transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
 .hero .hp img.h2{opacity:0}
 .hero .hp img.h2.on{opacity:1}
+
+/* هيرو: خلفية رأس السنة خلف 70% */
+.hero .ht{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 42%,rgba(184,151,90,.28),transparent 62%),radial-gradient(ellipse at 20% 100%,rgba(163,33,63,.22),transparent 55%),#050505}
+.hero .ht>*{position:relative;z-index:1}
+.hero .ht::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background-image:radial-gradient(circle,rgba(240,208,140,.95) 0 1.5px,transparent 2.6px),radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 2px),radial-gradient(circle,rgba(184,151,90,.28) 0 13px,transparent 14px),radial-gradient(circle,rgba(240,208,140,.6) 0 1px,transparent 2px);
+ background-size:96px 96px,141px 141px,230px 230px,67px 67px;background-position:0 0,41px 63px,105px 28px,20px 44px;
+ animation:nye 3.2s ease-in-out infinite alternate}
+.hero .ht::after{content:"2027";position:absolute;z-index:0;right:3%;bottom:-6%;font:400 clamp(6rem,15vw,13rem)/1 "Abril Fatface",serif;direction:ltr;color:transparent;-webkit-text-stroke:1px rgba(184,151,90,.32);pointer-events:none}
+@keyframes nye{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero .ht::before{animation:none}}
 </style>
 </head>
 <body>
@@ -364,11 +375,13 @@ const img = (d, lazy=true, src=d.img) => {
 };
 let rt;
 const gone = d => { const i = DRESSES.indexOf(d); if (i < 0) return; DRESSES.splice(i, 1); clearTimeout(rt); rt = setTimeout(start, 150); };
+// لون خلفية الهيرو بيتسحب من أعلى الصورة نفسها عشان ما يبانش فرق
+const tone = im => { try { const c = document.createElement("canvas"); c.width = c.height = 1; const x = c.getContext("2d"); x.drawImage(im, 0, 0, im.naturalWidth, Math.max(4, im.naturalHeight * .02), 0, 0, 1, 1); const [r,g,b] = x.getImageData(0,0,1,1).data; $("hp").style.backgroundColor = `rgb(${r},${g},${b})`; } catch(e){} };
 function start(){
   clearInterval(window.__ht);
   $("hp").innerHTML = ""; $("run").innerHTML = "";
   DRESSES.filter(d=>d.isNew).slice(0,1).forEach(d => {
-    const hi = new Image(); hi.alt = d.name; hi.decoding = "async"; hi.onerror = () => { if (!hi.f) { hi.f = 1; hi.src = th(d.img); } }; hi.src = d.img;
+    const hi = new Image(); hi.alt = d.name; hi.decoding = "async"; hi.onerror = () => { if (!hi.f) { hi.f = 1; hi.src = th(d.img); } }; hi.onload = () => tone(hi); hi.src = d.img;
     const hc = document.createElement("button"); hc.className = "hc";
     const ar = document.documentElement.lang === "ar";
     hc.innerHTML = "<span></span><small></small>"; hc.firstChild.textContent = d.name + (ar ? "  ‹" : "  ›"); hc.lastChild.textContent = d.code;
@@ -378,7 +391,7 @@ function start(){
     h2.onerror = () => { if (!t2) { t2 = true; h2.src = th(pics(d)[1]); } else h2.remove(); };
     h2.onload = () => {
       clearInterval(window.__ht);
-      window.__ht = setInterval(() => h2.classList.toggle("on"), 4500);
+      window.__ht = setInterval(() => { h2.classList.toggle("on"); tone(h2.classList.contains("on") ? h2 : hi); }, 4500);
     };
     h2.onclick = () => openD(d.code, DRESSES);
     h2.src = pics(d)[1];
