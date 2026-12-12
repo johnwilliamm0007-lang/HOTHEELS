@@ -411,7 +411,7 @@ function start(){
   clearInterval(window.__ht);
   $("hp").innerHTML = ""; $("run").innerHTML = "";
   // فساتين الهيرو (غيّري الأكواد دي براحتك). كل فستان بصورتيه بيتبدلوا بالتلاشي
-  const HERO = ["HH-02", "HH-04", "HH-10"];
+  const HERO = ["HH-02", "HH-05", "HH-14"];
   let hs = HERO.map(c => DRESSES.find(x => x.code === c)).filter(Boolean);
   if (!hs.length) hs = DRESSES.filter(d => d.isNew).slice(0, 1);
   if (hs.length) {
