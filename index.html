@@ -303,6 +303,14 @@ html[dir=ltr] .hero{background:radial-gradient(ellipse at 18% 42%,rgba(184,151,9
 html[dir=ltr] .hero .ht::after{right:auto;left:7%}
 @keyframes nye{from{opacity:.45}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
+/* تواصل: فروع تحت الزرار في صفحة الفستان */
+.pg .ct{margin-top:1.2rem;display:grid;gap:.9rem}
+.pg .ct .br{border-top:1px solid var(--line);padding-top:.9rem}
+.pg .ct b{font:700 1rem "Tajawal",sans-serif}
+.pg .ct p{margin:.15rem 0 .35rem;color:var(--mute);font-size:.92rem;line-height:1.55}
+.pg .ct a{display:inline-block;direction:ltr;font:700 1.15rem "Tajawal",sans-serif;text-decoration:none;color:var(--ink);letter-spacing:.03em}
+.pg .ct a:hover{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -326,7 +334,8 @@ html[dir=ltr] .hero .ht::after{right:auto;left:7%}
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk">رجوع للفساتين</button></div>
 <div class="vw"><div class="stage" id="stage"><div class="trk" id="trk"></div><span class="hint">اضغطي على الصورة للتكبير</span><div class="dots2" id="dots2"></div><button class="nxp" id="nxp"></button></div><div class="thumbs" id="thumbs"></div>
-<div class="side"><div class="sk"><p class="cd" id="cd"></p><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">اسألي على السعر</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
+<div class="side"><div class="sk"><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">تواصلي معانا للتفاصيل</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
+<div class="ct"><div class="br"><b>فرع سان ستيفانو</b><p>محل 118 A، مول سان ستيفانو، منطقة Seaside، بجوار منطقة المطاعم الجديدة</p><a href="tel:034690542">034690542</a></div><div class="br"><b>فرع رشدي</b><p>22 شارع سوريا، رشدي</p><a href="tel:01118406010">01118406010</a></div></div>
 <div class="alt"><span aria-hidden="true">✂</span><b>متاح إجراء أي تعديلات</b></div></div></div></div>
 <button class="ar p" id="pv" aria-label="السابق">›</button><button class="ar n" id="nx" aria-label="التالي">‹</button>
 <div class="rel"><h4>فساتين ممكن تعجبك</h4><div class="rr" id="rr"></div></div>
@@ -482,7 +491,7 @@ function showD(d){
   frs.forEach(x => window.__io.observe(x));
   dts[0].classList.add("on"); lab();
   window.__next = () => window.__go(frs.length > 1 ? (ci + 1) % frs.length : 0);
-  $("nm").textContent = d.name; $("cd").textContent = d.code;
+  $("nm").textContent = d.name;
   const paint = () => { const on = favs.includes(d.code); $("fv").textContent = on ? "♥" : "♡"; $("fv").setAttribute("aria-pressed", on); };
   $("fv").onclick = () => { toggleFav(d.code); paint(); }; paint();
   $("ask").onclick = () => ask(d);
