@@ -348,6 +348,8 @@ footer .about strong{margin-top:.5rem;border:1px solid var(--gold);border-radius
  .hero .ht p{margin-bottom:.9rem}
 }
 @media(max-width:420px){.top .pill{white-space:nowrap;font-size:.85rem;padding:.4rem .8rem}.top img{height:32px}}
+/* من غير تكبير للصور */
+.fr,.pg .fr,.stage{cursor:default}
 </style>
 </head>
 <body>
@@ -377,7 +379,7 @@ footer .about strong{margin-top:.5rem;border:1px solid var(--gold);border-radius
 <div class="soc"><a class="pill light" target="_blank" rel="noopener" href="https://www.facebook.com/people/HOT-HEELs/100087484302867/">فيسبوك</a><a class="pill light" target="_blank" rel="noopener" href="https://www.instagram.com/hotheels.evening.dresses">إنستجرام</a></div></footer>
 <div class="pg" id="pg" role="dialog" aria-modal="true" aria-label="تفاصيل الفستان">
 <div class="pgt"><button class="bk" id="bk"><span aria-hidden="true">→</span> رجوع للفساتين</button></div>
-<div class="vw"><div class="stage" id="stage"><div class="trk" id="trk"></div><span class="hint">اضغطي على الصورة للتكبير</span><div class="dots2" id="dots2"></div><button class="nxp" id="nxp"></button></div><div class="thumbs" id="thumbs"></div>
+<div class="vw"><div class="stage" id="stage"><div class="trk" id="trk"></div><div class="dots2" id="dots2"></div><button class="nxp" id="nxp"></button></div><div class="thumbs" id="thumbs"></div>
 <div class="side"><div class="sk"><h1 id="nm"></h1><div class="btns"><button class="pill light" id="ask">تواصلي معانا للتفاصيل</button><button class="pill out" id="fv" aria-label="المفضلة">♡</button></div>
 <div class="ct"><div class="br"><b>فرع سان ستيفانو</b><p class="ad"><span>محل <bdi>118 A</bdi>، سان ستيفانو جراند بلازا</span><span>طريق الجيش، سان ستيفانو، الإسكندرية</span><span>بجوار منطقة المطاعم الجديدة (<bdi>Seaside</bdi>)</span></p><div class="ln"><a href="tel:034690542">034690542</a><a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=San+Stefano+Grand+Plaza+Alexandria">الموقع على الخريطة</a></div></div><div class="br"><b>فرع رشدي</b><p>22 شارع سوريا، رشدي، الإسكندرية</p><div class="ln"><a href="tel:01118406010">01118406010</a><a class="mp" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=22+Syria+St+Rushdy+Alexandria">الموقع على الخريطة</a></div></div></div>
 <div class="alt"><span aria-hidden="true">✂</span><b>متاح إجراء أي تعديلات</b></div></div></div></div>
@@ -430,7 +432,7 @@ async function ask(d){
 const img = (d, lazy=true, src=d.img) => {
   const i = new Image(); i.alt = d.name; i.decoding = "async"; if (lazy) i.loading = "lazy";
   let tried = false;
-  i.onerror = () => { if (!tried) { tried = true; i.src = src; } else if (src===d.img) gone(d); };
+  i.onerror = () => { if (!tried) { tried = true; i.src = src; } else { if (i.parentNode && i.parentNode.id === "rr") i.remove(); if (src===d.img) gone(d); } };
   i.src = th(src); return i;
 };
 let rt;
@@ -592,10 +594,6 @@ $("sc-auto").onclick=()=>{const on=!autoT;if(on){autoT=setInterval(()=>{sf.child
 document.addEventListener("keydown",e=>{if(!sc.classList.contains("on"))return;if(e.key==="Escape")closeShow();if(e.key==="ArrowDown")sf.children[Math.min(curI+1,order.length-1)].scrollIntoView({behavior:"smooth"});if(e.key==="ArrowUp")sf.children[Math.max(curI-1,0)].scrollIntoView({behavior:"smooth"});});
 
 (()=>{ const st=$("stage");
-  const org=(fr,cx,cy)=>{ const r=fr.getBoundingClientRect(); fr.firstChild.style.transformOrigin=`${(cx-r.left)/r.width*100}% ${(cy-r.top)/r.height*100}%`; };
-  st.addEventListener("click",e=>{ const fr=e.target.closest(".fr"); if(!fr)return; st.querySelectorAll(".fr.zoom").forEach(x=>x!==fr&&x.classList.remove("zoom")); org(fr,e.clientX,e.clientY); fr.classList.toggle("zoom"); });
-  st.addEventListener("mousemove",e=>{ const fr=e.target.closest(".fr.zoom"); if(fr) org(fr,e.clientX,e.clientY); });
-  st.addEventListener("touchmove",e=>{ const fr=e.target.closest(".fr.zoom"); if(fr) org(fr,e.touches[0].clientX,e.touches[0].clientY); },{passive:true});
   $("nxp").onclick=e=>{ e.stopPropagation(); window.__next&&window.__next(); };
 })();
 start(); route();
