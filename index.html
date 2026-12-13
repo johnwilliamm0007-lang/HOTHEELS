@@ -325,6 +325,11 @@ html[dir=ltr] .hero .ht::after{right:auto;left:7%}
 .hero .hp img.hs{opacity:0;transition:opacity 0s linear 1s}
 .hero .hp img.hs.on{opacity:1;z-index:1;transition:opacity 1s ease}
 .hero .hp .hc{z-index:2}
+/* هيرو: من غير شريط فوق ولا تغميق تحت */
+.hero .hp img{transform:none;-webkit-mask-image:none;mask-image:none}
+.hero .hp .hc::before{display:none}
+.hero .hp .hc{color:#3a0f1c;font-weight:700;text-shadow:0 0 8px rgba(255,255,255,.9),0 0 2px rgba(255,255,255,.9)}
+.hero .hp .hc small{color:#6d5020}
 </style>
 </head>
 <body>
