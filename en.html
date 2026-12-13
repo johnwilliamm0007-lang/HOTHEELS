@@ -348,6 +348,15 @@ html[dir=ltr] .tick div{animation-name:tkl}
 footer .about{display:grid;justify-items:center;gap:.35rem;margin:0 auto 1.8rem}
 footer .about b{font:400 1.5rem/1.4 "Abril Fatface",serif;color:var(--gold)}
 footer .about strong{margin-top:.5rem;border:1px solid var(--gold);border-radius:999px;padding:.15rem 1.2rem;font-size:.9rem}
+/* موبايل: الصورة فوق النقط اللامعة، والزراير باينة من أول شاشة */
+@media(max-width:800px){
+ .hero .hp{height:50vh;height:50svh;z-index:1}
+ .hero::after{height:50vh;height:50svh;z-index:2}
+ .hero .ht{padding-top:.4rem;padding-bottom:1.6rem}
+ .hero .big{font-size:5.5rem;margin:.2rem 0 .6rem}
+ .hero .ht p{margin-bottom:.9rem}
+}
+@media(max-width:420px){.top .pill{white-space:nowrap;font-size:.85rem;padding:.4rem .8rem}.top img{height:32px}}
 </style>
 </head>
 <body>
